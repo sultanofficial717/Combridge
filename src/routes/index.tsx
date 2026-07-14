@@ -313,7 +313,6 @@ function Home() {
               <Reveal key={t as string} delay={i * 0.06}>
                 <div className="flex items-start gap-5 border-b border-border pb-5">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border">
-                    {/* @ts-expect-error dynamic icon */}
                     <Icon size={16} />
                   </span>
                   <div>
