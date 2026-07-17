@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { ArrowUpRight } from "lucide-react";
 
@@ -35,7 +35,7 @@ export function CTASection({
         <Reveal delay={0.15}>
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             <Link
-              to={primary.to}
+              href={primary.to}
               className="group inline-flex items-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-ember-glow transition"
             >
               {primary.label}
@@ -43,7 +43,7 @@ export function CTASection({
             </Link>
             {secondary && (
               <Link
-                to={secondary.to}
+                href={secondary.to}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm hover:bg-muted transition"
               >
                 {secondary.label} →

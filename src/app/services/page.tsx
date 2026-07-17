@@ -1,24 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
-import { CTASection } from "@/components/site/CTASection";
-import {
-  ShoppingBag, Store, Handshake, MessageCircle, Video, Megaphone,
-  Users, LineChart, PartyPopper, Building2, Palette, Layers, Compass,
-  Search, Rocket, TrendingUp, Headset,
-} from "lucide-react";
+import type { Metadata } from "next";
 
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — The Comridge" },
-      { name: "description", content: "Distribution, digital marketing, brand management, events, growth strategy and after-sales — an integrated stack from strategy to sale." },
-      { property: "og:title", content: "Services — The Comridge" },
-      { property: "og:url", content: "/services" },
-    ],
-    links: [{ rel: "canonical", href: "/services" }],
-  }),
-  component: ServicesPage,
-});
+import { CTASection } from "@/components/site/CTASection";
+import { Reveal } from "@/components/site/Reveal";
+import { ShoppingBag, Store, Handshake, MessageCircle, Video, Megaphone, Users, LineChart, PartyPopper, Building2, Palette, Layers, Compass, Search, Rocket, TrendingUp, Headset } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Distribution, digital marketing, brand management, events, growth strategy and after-sales — an integrated stack from strategy to sale.",
+  alternates: { canonical: "/services" },
+  openGraph: { title: "Services — The Comridge", url: "/services" },
+};
 
 const groups = [
   {
@@ -70,7 +62,7 @@ const groups = [
   },
 ];
 
-function ServicesPage() {
+export default function ServicesPage() {
   return (
     <>
       <section className="relative overflow-hidden pt-24 pb-16 md:pt-40">
@@ -93,35 +85,75 @@ function ServicesPage() {
         </div>
       </section>
 
-      {groups.map((g, gi) => (
-        <section key={g.label} className={`py-20 md:py-28 ${gi % 2 ? "bg-card border-y border-border" : ""}`}>
-          <div className="container-editorial">
-            <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
-              <Reveal>
-                <p className="eyebrow">0{gi + 1}</p>
-                <h2 className="mt-4 text-balance font-display text-4xl md:text-5xl leading-[1.05]">
-                  {g.label}
-                </h2>
-              </Reveal>
-              <div className="grid gap-4 md:gap-5">
-                {g.items.map((it, i) => (
-                  <Reveal key={it.t} delay={i * 0.05}>
-                    <div className="group flex gap-6 rounded-2xl border border-border p-6 md:p-8 transition hover:border-ember hover:bg-background">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ember/10 text-ember transition group-hover:bg-ember group-hover:text-primary-foreground">
-                        <it.icon size={20} />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="font-display text-2xl">{it.t}</h3>
-                        <p className="mt-2 text-sm text-muted-foreground md:text-base">{it.d}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
+      {groups.map((g, gi) => {
+        const isWhiteSection = gi % 2 !== 0;
+        const sectionClass = isWhiteSection 
+          ? "segment-white py-20 md:py-28 border-y border-slate-100" 
+          : "py-20 md:py-28 bg-gradient-to-b from-[#050e26] to-[#0a183d]";
+
+        return (
+          <section key={g.label} className={sectionClass}>
+            <div className="container-editorial">
+              <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
+                <Reveal>
+                  <p className="eyebrow">0{gi + 1}</p>
+                  <h2 className="mt-4 text-balance font-display text-4xl md:text-5xl leading-[1.05] font-bold">
+                    {g.label}
+                  </h2>
+                </Reveal>
+                <div className="grid gap-4 md:gap-5">
+                  {g.items.map((it, i) => {
+                    let itemClass = "";
+                    let iconClass = "";
+                    let titleClass = "";
+                    let descClass = "";
+
+                    if (isWhiteSection) {
+                      if (i % 2 === 0) {
+                        itemClass = "card-white border-slate-100 shadow-sm";
+                        iconClass = "bg-[#1d4ed8]/10 text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white";
+                        titleClass = "text-[#050e26] font-bold";
+                        descClass = "text-slate-600";
+                      } else {
+                        itemClass = "card-royalblue border-0";
+                        iconClass = "bg-[#e5b842]/15 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
+                        titleClass = "text-white font-bold";
+                        descClass = "text-[#9db2e6]";
+                      }
+                    } else {
+                      if (i % 2 === 0) {
+                        itemClass = "bg-[#0c1633] border border-white/5 hover:border-[#e5b842]/30 hover:bg-[#0b1a40] text-white";
+                        iconClass = "bg-[#e5b842]/10 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
+                        titleClass = "text-white font-bold";
+                        descClass = "text-[#9db2e6]";
+                      } else {
+                        itemClass = "card-gold border-0";
+                        iconClass = "bg-[#050e26]/10 text-[#050e26] group-hover:bg-[#050e26] group-hover:text-white";
+                        titleClass = "text-[#050e26] font-bold";
+                        descClass = "text-[#0c1633]/90";
+                      }
+                    }
+
+                    return (
+                      <Reveal key={it.t} delay={i * 0.05}>
+                        <div className={`group flex gap-6 rounded-2xl p-6 md:p-8 transition-all duration-300 ${itemClass}`}>
+                          <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl transition-all duration-300 ${iconClass}`}>
+                            <it.icon size={20} />
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className={`font-display text-2xl ${titleClass}`}>{it.t}</h3>
+                            <p className={`mt-2 text-sm md:text-base leading-relaxed ${descClass}`}>{it.d}</p>
+                          </div>
+                        </div>
+                      </Reveal>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       <CTASection
         eyebrow="Get a proposal"

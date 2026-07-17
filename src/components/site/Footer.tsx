@@ -1,5 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
+import Image from "next/image";
 import { Instagram, Facebook, Linkedin, Music2, ArrowUpRight } from "lucide-react";
+import tcLogo from "@/tc logo.jpeg";
 
 export function Footer() {
   return (
@@ -9,10 +11,16 @@ export function Footer() {
         <div className="grid gap-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ember font-display text-lg text-primary-foreground leading-none">
-                c
-              </span>
-              <span className="font-display text-2xl">Comridge</span>
+              <div className="relative h-8 w-8 rounded-full overflow-hidden border border-white/10 flex items-center justify-center bg-white/5">
+                <Image
+                  src={tcLogo}
+                  alt="Comridge Logo"
+                  fill
+                  sizes="32px"
+                  className="object-cover"
+                />
+              </div>
+              <span className="font-display text-2xl text-white">Comridge</span>
             </div>
             <p className="mt-6 max-w-sm text-muted-foreground">
               Building brands. Driving sales. Creating growth — from visibility to revenue.
@@ -33,10 +41,10 @@ export function Footer() {
           <div>
             <p className="eyebrow mb-4">Company</p>
             <ul className="space-y-3 text-sm">
-              <li><Link to="/about" className="hover:text-ember-glow">About</Link></li>
-              <li><Link to="/services" className="hover:text-ember-glow">Services</Link></li>
-              <li><Link to="/process" className="hover:text-ember-glow">Process</Link></li>
-              <li><Link to="/creator-program" className="hover:text-ember-glow">Creator program</Link></li>
+              <li><Link href="/about" className="hover:text-ember-glow">About</Link></li>
+              <li><Link href="/services" className="hover:text-ember-glow">Services</Link></li>
+              <li><Link href="/process" className="hover:text-ember-glow">Process</Link></li>
+              <li><Link href="/creator-program" className="hover:text-ember-glow">Creator program</Link></li>
             </ul>
           </div>
 
@@ -52,8 +60,8 @@ export function Footer() {
 
           <div className="flex flex-col items-start md:items-end">
             <Link
-              to="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm text-background hover:bg-ember hover:text-primary-foreground transition"
+              href="/contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#e5b842] text-black font-semibold text-sm px-6 py-3 hover:bg-[#d4a32c] transition shadow-[0_4px_20px_rgba(229,184,66,0.2)]"
             >
               Start a project
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
