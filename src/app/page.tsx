@@ -61,6 +61,45 @@ const faqs = [
   }
 ];
 
+const caseStudies = [
+  {
+    client: "Threads & Co.",
+    niche: "D2C Apparel & Fashion",
+    stat: "+214%",
+    statLabel: "Sales Growth",
+    subStat: "4.6x Meta Ads ROAS",
+    challenge: "High cart abandonment and disconnected Shopify catalog and WhatsApp chat channels.",
+    solution: "Integrated native catalog checkouts and built automated WhatsApp flow checkouts. Engineered high-hook TikTok videos through our Content Studio.",
+    quote: "Comridge rebuilt our entire checkout funnel. Sales went from stagnant to scaling in 60 days.",
+    author: "Zainab Malik",
+    role: "Founder, Threads & Co."
+  },
+  {
+    client: "Glow & Co. Cosmetics",
+    niche: "Skincare & Wellness",
+    stat: "3.8x",
+    statLabel: "ROAS Scaled",
+    subStat: "2.4M reach generated",
+    challenge: "Struggling to build trust and acquire customers under high acquisition costs.",
+    solution: "Initiated a micro-creator product seeding program mapping to focused creative ad assets, and ran lookalike retargeting loops.",
+    quote: "Their influencer mapping is performance-led. We finally stopped wasting budget on empty likes.",
+    author: "Hamza Abbasi",
+    role: "Growth Director, Glow & Co."
+  },
+  {
+    client: "Urban Harvest Organic",
+    niche: "Organic D2C Food Systems",
+    stat: "PKR 4.2M",
+    statLabel: "Attributed Revenue",
+    subStat: "+142% Retention lift",
+    challenge: "Low customer retention rate and poor geographic targeting on Facebook Ads.",
+    solution: "Re-engineered positioning for high-intent health buyers and setup post-purchase WhatsApp loyalty check-ins.",
+    quote: "Our repeat purchase rates are at an all-time high. The customer experience flows are seamless.",
+    author: "Sara Khan",
+    role: "Head of Marketing, Urban Harvest"
+  }
+];
+
 export default function HomePage() {
   return (
     <>
@@ -225,66 +264,115 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7: Testimonials Section */}
-      <section className="testimonials-sections segment-white py-28 md:py-40 relative overflow-hidden">
+      {/* SECTION 7: Case Studies Section */}
+      <section className="case-studies-section segment-white py-28 md:py-40 relative overflow-hidden border-t border-slate-100">
         <div className="container-editorial">
           <div className="text-center max-w-3xl mx-auto space-y-6">
             <Reveal>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] eyebrow">
-                Client Stories
+                Case Studies
               </span>
               <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#050e26]">
-                Fewer metrics. <span className="italic font-normal font-display text-[#1d4ed8]">More sales.</span>
+                Real Results. <span className="italic font-normal font-display text-[#1d4ed8]">Proven Scaling.</span>
               </h2>
+              <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto">
+                We design and execute integrated growth funnels that drive sales, not just impressions. Take an inside look at how we scale brands.
+              </p>
             </Reveal>
           </div>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Revenue grew 3x in 4 months. The social commerce setup actually made order handling and WhatsApp workflows straightforward.",
-              "Meta & TikTok ROAS jumped from 1.5x to 4.2x. They are accountable for actual order numbers on our bank statements.",
-              "Felt like a real collaboration, not a cookie-cutter service. Communication was fast, transparent and transparent.",
-            ].map((text, i) => {
+          <div className="mt-16 grid gap-8 lg:grid-cols-3">
+            {caseStudies.map((cs, i) => {
               let cardClass = "";
-              let textClass = "";
-              let starColor = "";
-              let footerTextClass = "";
-              let subtitleTextClass = "";
+              let borderQuoteClass = "";
+              let titleClass = "";
+              let eyebrowClass = "";
+              let statClass = "";
+              let statLabelClass = "";
+              let subStatClass = "";
+              let copyClass = "";
+              let quoteTextClass = "";
+              let authorClass = "";
+              let roleClass = "";
 
               if (i === 0) {
+                // Royal Blue Theme
                 cardClass = "card-royalblue border-0";
-                textClass = "text-white/90";
-                starColor = "text-[#e5b842]";
-                footerTextClass = "text-white";
-                subtitleTextClass = "text-[#e5b842] font-semibold";
+                borderQuoteClass = "border-l-2 border-[#e5b842]/45 pl-4";
+                titleClass = "text-white font-bold text-2xl font-display";
+                eyebrowClass = "text-[#e5b842] font-mono text-[10px] uppercase tracking-wider font-semibold";
+                statClass = "text-[#e5b842] font-extrabold text-5xl font-display leading-none";
+                statLabelClass = "text-white text-xs font-semibold uppercase tracking-wider mt-1";
+                subStatClass = "text-[#9db2e6] text-xs font-mono mt-0.5";
+                copyClass = "text-[#9db2e6] text-sm leading-relaxed";
+                quoteTextClass = "text-white/95 text-sm italic leading-relaxed";
+                authorClass = "text-white font-bold text-xs";
+                roleClass = "text-[#9db2e6] text-[10px] uppercase tracking-wider";
               } else if (i === 1) {
+                // Gold Theme
                 cardClass = "card-gold border-0";
-                textClass = "text-[#050e26]/95";
-                starColor = "text-[#050e26]";
-                footerTextClass = "text-[#050e26]";
-                subtitleTextClass = "text-slate-800 font-bold";
+                borderQuoteClass = "border-l-2 border-[#050e26]/30 pl-4";
+                titleClass = "text-[#050e26] font-bold text-2xl font-display";
+                eyebrowClass = "text-slate-900 font-mono text-[10px] uppercase tracking-wider font-bold";
+                statClass = "text-[#050e26] font-extrabold text-5xl font-display leading-none";
+                statLabelClass = "text-[#050e26] text-xs font-bold uppercase tracking-wider mt-1";
+                subStatClass = "text-slate-800 text-xs font-mono mt-0.5";
+                copyClass = "text-[#0c1633]/90 text-sm leading-relaxed";
+                quoteTextClass = "text-[#050e26]/95 text-sm italic leading-relaxed";
+                authorClass = "text-[#050e26] font-bold text-xs";
+                roleClass = "text-slate-800 text-[10px] uppercase tracking-wider";
               } else {
-                cardClass = "card-white border-slate-100 shadow-md";
-                textClass = "text-slate-600";
-                starColor = "text-[#1d4ed8]";
-                footerTextClass = "text-slate-900";
-                subtitleTextClass = "text-[#1d4ed8] font-semibold";
+                // White Theme
+                cardClass = "card-white border-slate-100 shadow-lg";
+                borderQuoteClass = "border-l-2 border-[#1d4ed8]/30 pl-4";
+                titleClass = "text-[#050e26] font-bold text-2xl font-display";
+                eyebrowClass = "text-[#1d4ed8] font-mono text-[10px] uppercase tracking-wider font-semibold";
+                statClass = "text-[#1d4ed8] font-extrabold text-5xl font-display leading-none";
+                statLabelClass = "text-[#050e26] text-xs font-semibold uppercase tracking-wider mt-1";
+                subStatClass = "text-slate-500 text-xs font-mono mt-0.5";
+                copyClass = "text-slate-600 text-sm leading-relaxed";
+                quoteTextClass = "text-slate-700 text-sm italic leading-relaxed";
+                authorClass = "text-slate-900 font-bold text-xs";
+                roleClass = "text-slate-500 text-[10px] uppercase tracking-wider";
               }
 
               return (
-                <Reveal key={i} delay={i * 0.05}>
-                  <div className={`p-8 rounded-[2rem] space-y-4 flex flex-col justify-between h-full ${cardClass}`}>
-                    <div className="space-y-4">
-                      <div className={`flex gap-1 ${starColor}`}>
-                        {[...Array(5)].map((_, starIdx) => (
-                          <span key={starIdx} className="text-lg">★</span>
-                        ))}
+                <Reveal key={cs.client} delay={i * 0.08}>
+                  <div className={`p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between h-full space-y-8 ${cardClass}`}>
+                    {/* Card Header & Main Stat */}
+                    <div className="space-y-6">
+                      <div className="flex flex-col gap-1">
+                        <span className={eyebrowClass}>{cs.niche}</span>
+                        <h3 className={titleClass}>{cs.client}</h3>
                       </div>
-                      <p className={`text-sm leading-relaxed italic ${textClass}`}>"{text}"</p>
+                      
+                      {/* Metric Banner */}
+                      <div className="flex flex-col border-y border-current/10 py-4">
+                        <span className={statClass}>{cs.stat}</span>
+                        <span className={statLabelClass}>{cs.statLabel}</span>
+                        <span className={subStatClass}>{cs.subStat}</span>
+                      </div>
+
+                      {/* Details */}
+                      <div className="space-y-4">
+                        <div>
+                          <h4 className="text-[10px] font-mono uppercase tracking-widest font-bold opacity-80 mb-1">Challenge</h4>
+                          <p className={copyClass}>{cs.challenge}</p>
+                        </div>
+                        <div>
+                          <h4 className="text-[10px] font-mono uppercase tracking-widest font-bold opacity-80 mb-1">Solution</h4>
+                          <p className={copyClass}>{cs.solution}</p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="pt-4 border-t border-current/10 flex items-center justify-between">
-                      <span className={`text-xs font-bold ${footerTextClass}`}>Verified Partner</span>
-                      <span className={`text-[10px] uppercase tracking-wider ${subtitleTextClass}`}>E-Commerce Brand</span>
+
+                    {/* Attributed Testimonial Quote */}
+                    <div className={`space-y-4 pt-4 border-t border-current/10 ${borderQuoteClass}`}>
+                      <p className={quoteTextClass}>"{cs.quote}"</p>
+                      <div className="flex flex-col">
+                        <span className={authorClass}>{cs.author}</span>
+                        <span className={roleClass}>{cs.role}</span>
+                      </div>
                     </div>
                   </div>
                 </Reveal>
