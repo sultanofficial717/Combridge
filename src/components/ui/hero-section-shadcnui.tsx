@@ -63,6 +63,8 @@ export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [introState, setIntroState] = useState<"popup" | "video" | "fadeout" | "complete">("popup");
   const [animateHero, setAnimateHero] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [loadingText, setLoadingText] = useState("Initializing Growth Engine...");
 
   // Auto-cycle debit card details and color gradient
   useEffect(() => {
@@ -73,15 +75,39 @@ export function HeroSection() {
     return () => clearInterval(interval);
   }, []);
 
+  // Preloader progress bar simulation
   useEffect(() => {
-    // Stage 1: Royal blue popup scales up rapidly (0ms to 600ms)
-    // Stage 2: Video shows and plays (600ms to end of video)
-    const t1 = setTimeout(() => {
-      setIntroState("video");
-    }, 600); // 600ms for rapid scale up
+    if (introState !== "popup") return;
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            setIntroState("video");
+          }, 450); // elegant transition delay
+          return 100;
+        }
+        
+        // Random progress increment for a realistic feel
+        const nextVal = prev + Math.floor(Math.random() * 8) + 4;
+        const currentVal = Math.min(nextVal, 100);
+        
+        if (currentVal < 30) {
+          setLoadingText("Configuring Creative Funnels...");
+        } else if (currentVal < 60) {
+          setLoadingText("Bridging Audience Channels...");
+        } else if (currentVal < 85) {
+          setLoadingText("Syncing Creator Placements...");
+        } else {
+          setLoadingText("System Ready");
+        }
+        
+        return currentVal;
+      });
+    }, 70);
 
-    return () => clearTimeout(t1);
-  }, []);
+    return () => clearInterval(interval);
+  }, [introState]);
 
   useEffect(() => {
     if (introState === "fadeout") {
@@ -96,25 +122,95 @@ export function HeroSection() {
       {/* Intro Sequence Overlay */}
       {introState !== "complete" && (
         <div
-          className={`fixed inset-0 z-[99999] flex items-center justify-center bg-[#FDF2F8] transition-opacity duration-700 ${
+          className={`fixed inset-0 z-[99999] flex items-center justify-center bg-[#050B14] transition-opacity duration-1000 ${
             introState === "fadeout" ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
-          {/* Royal Blue Popup expanding rapidly */}
-          <motion.div
-            initial={{ scale: 0, borderRadius: "100%" }}
-            animate={{ scale: 1, borderRadius: "0px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="absolute inset-0 bg-[#1d4ed8] flex items-center justify-center overflow-hidden"
-          >
-            {/* Intro Video */}
-            {introState !== "popup" && (
+          {/* Deep luxury royal blue & dark navy gradient background */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#030712] via-[#0b1736] to-[#030712]" />
+          
+          {/* Decorative ambient glowing backlights */}
+          <div className="absolute top-1/4 left-1/4 h-[300px] w-[300px] rounded-full bg-[#1d4ed8]/20 blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-1/4 right-1/4 h-[300px] w-[300px] rounded-full bg-[#EC4899]/15 blur-[100px] pointer-events-none" />
+
+          <AnimatePresence mode="wait">
+            {introState === "popup" ? (
+              /* Preloader Loader Screen */
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="relative w-[90vw] max-w-[800px] aspect-video rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-black"
+                key="preloader"
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                className="relative flex flex-col items-center justify-center space-y-6 z-10"
               >
+                {/* Pulsing Double Ring Logo Container */}
+                <div className="relative">
+                  <motion.div
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                    className="relative h-20 w-20 rounded-full border border-white/10 flex items-center justify-center bg-white/5 backdrop-blur-md shadow-[0_0_50px_rgba(29,78,216,0.3)]"
+                  >
+                    <div className="relative h-14 w-14 rounded-full overflow-hidden border border-white/20">
+                      <Image
+                        src={tcLogo}
+                        alt="Comridge Logo"
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </motion.div>
+                  {/* Outer rotating pulse rings */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+                    className="absolute -inset-2.5 rounded-full border-t border-b border-r border-[#EC4899]/30 border-l-transparent"
+                  />
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{ repeat: Infinity, duration: 12, ease: "linear" }}
+                    className="absolute -inset-4 rounded-full border-t border-b border-l border-[#0891B2]/20 border-r-transparent"
+                  />
+                </div>
+
+                {/* Premium Brand typography */}
+                <div className="text-center space-y-2">
+                  <h2 className="font-display font-black text-2xl md:text-3xl tracking-[0.3em] text-white uppercase ml-[0.3em]">
+                    COMRIDGE
+                  </h2>
+                  <p className="text-[9px] uppercase tracking-[0.4em] text-[#EC4899] font-semibold">
+                    Creative Performance Agency
+                  </p>
+                </div>
+
+                {/* Custom high-fidelity loading bar */}
+                <div className="flex flex-col items-center space-y-3 pt-4">
+                  <div className="w-56 h-[3px] bg-white/5 overflow-hidden rounded-full border border-white/5">
+                    <motion.div
+                      initial={{ width: "0%" }}
+                      animate={{ width: `${progress}%` }}
+                      transition={{ duration: 0.1, ease: "easeOut" }}
+                      className="h-full bg-gradient-to-r from-[#EC4899] via-[#0891B2] to-[#EC4899] shadow-[0_0_12px_rgba(8,145,178,0.8)]"
+                    />
+                  </div>
+                  <div className="text-[9px] font-mono tracking-widest text-white/50 uppercase">
+                    {loadingText} ({progress}%)
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              /* Premium Video Showcase overlay */
+              <motion.div
+                key="video-reveal"
+                initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-[90vw] max-w-[850px] aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(29,78,216,0.25)] bg-black z-10"
+              >
+                {/* Ambient edge glow framing */}
+                <div className="absolute inset-0 border border-white/5 rounded-3xl pointer-events-none z-30" />
+                <div className="absolute -inset-[1px] bg-gradient-to-tr from-[#EC4899]/30 to-[#0891B2]/30 rounded-3xl blur-[2px] opacity-60 pointer-events-none" />
+
                 <video
                   src="/intro.webm"
                   autoPlay
@@ -122,23 +218,23 @@ export function HeroSection() {
                   playsInline
                   onEnded={() => {
                     setIntroState("fadeout");
-                    setTimeout(() => setIntroState("complete"), 700);
+                    setTimeout(() => setIntroState("complete"), 1000); // 1s slide out
                   }}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover relative z-20"
                 />
-                {/* Skip Intro button */}
+                {/* Skip Intro button with neon hover glow */}
                 <button
                   onClick={() => {
                     setIntroState("fadeout");
-                    setTimeout(() => setIntroState("complete"), 700);
+                    setTimeout(() => setIntroState("complete"), 1000);
                   }}
-                  className="absolute bottom-4 right-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full backdrop-blur-md transition-all cursor-pointer z-50"
+                  className="absolute bottom-6 right-6 bg-black/60 hover:bg-black/80 hover:text-[#EC4899] border border-white/10 hover:border-[#EC4899]/50 text-white text-xs font-semibold px-5 py-2.5 rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer z-50 shadow-lg tracking-wider"
                 >
-                  Skip Intro
+                  Skip Showcase
                 </button>
               </motion.div>
             )}
-          </motion.div>
+          </AnimatePresence>
         </div>
       )}
 
