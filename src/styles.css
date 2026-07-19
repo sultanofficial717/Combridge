@@ -105,7 +105,8 @@
   color: #831843 !important;
 }
 .segment-white p, .segment-white .text-muted-foreground {
-  color: #a2416b !important;
+  color: #831843 !important;
+  opacity: 0.9;
 }
 .segment-white .eyebrow {
   color: #EC4899 !important;
@@ -147,7 +148,8 @@
   color: #831843 !important;
 }
 .card-white p, .card-white .text-muted-foreground {
-  color: #a2416b !important;
+  color: #831843 !important;
+  opacity: 0.9;
 }
 .card-white .eyebrow {
   color: #EC4899 !important;

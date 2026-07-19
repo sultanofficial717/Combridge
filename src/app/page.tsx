@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import tcLogo from "@/tc logo.jpeg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -94,12 +96,18 @@ export default function HomePage() {
               <h2 className="mt-6 text-balance text-5xl md:text-7xl leading-[1.05] font-bold text-[#831843]">
                 We help you build <br />
                 and scale your brand. <br />
-                <span className="italic font-normal font-display text-[#EC4899]">All in one place!</span>
+                <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#EC4899]/10 border border-[#EC4899]/25 text-[0.85em] font-normal italic font-display text-[#EC4899] align-middle">
+                  <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-[#FBCFE8] shrink-0">
+                    <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                  </span>
+                  <Sparkles className="h-[0.7em] w-[0.7em] text-[#EC4899] shrink-0" />
+                  All in one place!
+                </span>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
               <div className="space-y-6">
-                <p className="text-lg md:text-xl text-[#a2416b] leading-relaxed max-w-xl">
+                <p className="text-lg md:text-xl text-[#831843]/90 leading-relaxed max-w-xl">
                   You need a partner who gets your business and covers everything. From social commerce checkouts to paid campaigns and scroll-stopping creative films, you can rely on us.
                 </p>
                 <Link
@@ -131,9 +139,9 @@ export default function HomePage() {
               } else if (i % 3 === 1) {
                 cardClass = "card-white shadow-md border-slate-100";
                 iconClass = "bg-[#EC4899]/10 text-[#EC4899] group-hover:bg-[#EC4899] group-hover:text-white";
-                numClass = "text-[#a2416b]";
+                numClass = "text-[#EC4899]";
                 titleClass = "text-[#831843]";
-                copyClass = "text-[#a2416b]";
+                copyClass = "text-[#831843]/90";
               } else {
                 cardClass = "card-gold border-0";
                 iconClass = "bg-white/10 text-white group-hover:bg-white group-hover:text-[#0891B2]";
@@ -178,7 +186,14 @@ export default function HomePage() {
                 </span>
                 <h2 className="mt-6 text-balance text-4xl md:text-5xl font-bold leading-tight text-white">
                   Great products <br />
-                  <span className="italic font-normal font-display text-[#0891B2]">go unseen</span> every day.
+                  <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[0.85em] font-normal italic font-display text-[#0891B2] align-middle">
+                    <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-white/20 shrink-0">
+                      <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                    </span>
+                    <Sparkles className="h-[0.7em] w-[0.7em] text-[#0891B2] shrink-0" />
+                    go unseen
+                  </span>{" "}
+                  every day.
                 </h2>
               </Reveal>
 
@@ -206,7 +221,13 @@ export default function HomePage() {
                 </span>
                 <h2 className="mt-6 text-balance text-4xl md:text-5xl font-bold leading-tight text-white">
                   A growth partner, <br />
-                  <span className="italic font-normal font-display text-[#0891B2]">not a vendor.</span>
+                  <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[0.85em] font-normal italic font-display text-[#0891B2] align-middle">
+                    <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-white/20 shrink-0">
+                      <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                    </span>
+                    <Sparkles className="h-[0.7em] w-[0.7em] text-[#0891B2] shrink-0" />
+                    not a vendor.
+                  </span>
                 </h2>
               </Reveal>
 
@@ -222,7 +243,7 @@ export default function HomePage() {
                       <Check size={20} className="mt-1 text-[#EC4899] shrink-0 font-bold" />
                       <div>
                         <h3 className="text-lg font-bold text-[#831843] tracking-tight">{t}</h3>
-                        <p className="mt-1 text-xs text-[#a2416b] leading-relaxed">{d}</p>
+                        <p className="mt-1 text-xs text-[#831843]/90 leading-relaxed">{d}</p>
                       </div>
                     </div>
                   </Reveal>
@@ -242,9 +263,15 @@ export default function HomePage() {
                 Case Studies
               </span>
               <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#831843]">
-                Real Results. <span className="italic font-normal font-display text-[#EC4899]">Proven Scaling.</span>
+                Real Results. <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#EC4899]/10 border border-[#EC4899]/25 text-[0.85em] font-normal italic font-display text-[#EC4899] align-middle">
+                  <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-[#FBCFE8] shrink-0">
+                    <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                  </span>
+                  <Sparkles className="h-[0.7em] w-[0.7em] text-[#EC4899] shrink-0" />
+                  Proven Scaling.
+                </span>
               </h2>
-              <p className="mt-4 text-base md:text-lg text-[#a2416b] leading-relaxed max-w-xl mx-auto">
+              <p className="mt-4 text-base md:text-lg text-[#831843]/90 leading-relaxed max-w-xl mx-auto">
                 We design and execute integrated growth funnels that drive sales, not just impressions. Take an inside look at how we scale brands.
               </p>
             </Reveal>
@@ -298,11 +325,11 @@ export default function HomePage() {
                 eyebrowClass = "text-[#EC4899] font-mono text-[10px] uppercase tracking-wider font-semibold";
                 statClass = "text-[#EC4899] font-extrabold text-5xl font-display leading-none";
                 statLabelClass = "text-[#831843] text-xs font-semibold uppercase tracking-wider mt-1";
-                subStatClass = "text-[#a2416b] text-xs font-mono mt-0.5";
-                copyClass = "text-[#a2416b] text-sm leading-relaxed";
+                subStatClass = "text-[#831843]/80 text-xs font-mono mt-0.5";
+                copyClass = "text-[#831843]/90 text-sm leading-relaxed";
                 quoteTextClass = "text-[#831843] text-sm italic leading-relaxed";
                 authorClass = "text-[#831843] font-bold text-xs";
-                roleClass = "text-[#a2416b] text-[10px] uppercase tracking-wider";
+                roleClass = "text-[#EC4899] text-[10px] uppercase tracking-wider font-semibold";
               }
 
               return (
@@ -375,7 +402,13 @@ export default function HomePage() {
                 </span>
                 <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
                   Most marketing issues aren't visual; <br />
-                  <span className="italic font-normal font-display text-[#0891B2]">they're about flow.</span>
+                  <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[0.85em] font-normal italic font-display text-[#0891B2] align-middle mt-2">
+                    <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-white/20 shrink-0">
+                      <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                    </span>
+                    <Sparkles className="h-[0.7em] w-[0.7em] text-[#0891B2] shrink-0" />
+                    they're about flow.
+                  </span>
                 </h2>
                 <p className="text-base text-[#FBCFE8] leading-relaxed">
                   With years of scaling digital brands, we've seen what makes shoppers buy and what makes them click away. Most digital marketing issues aren't just about spending budget; they're about alignment. At Comridge, we align content, advertising, and checkout systems to turn visibility into revenue. Let's grow your sales.

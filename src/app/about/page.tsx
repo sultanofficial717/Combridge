@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Linkedin, ArrowUpRight } from "lucide-react";
+import { Linkedin, ArrowUpRight, Sparkles } from "lucide-react";
 
 import teamImg from "@/assets/team.jpg";
+import tcLogo from "@/tc logo.jpeg";
 import { CTASection } from "@/components/site/CTASection";
 import { Reveal } from "@/components/site/Reveal";
 import { HeadingReveal } from "@/components/site/HeadingReveal";
@@ -43,7 +44,7 @@ export default function AboutPage() {
             className="mt-6 max-w-5xl text-6xl md:text-8xl leading-[0.98]"
           />
           <Reveal delay={0.1}>
-            <p className="mt-10 max-w-2xl text-lg text-[#a2416b]">
+            <p className="mt-10 max-w-2xl text-lg text-[#831843]/90">
               The Comridge Private Limited is a modern growth, distribution and digital commerce
               company dedicated to helping emerging brands scale faster in today's highly
               competitive marketplace.
@@ -106,7 +107,7 @@ export default function AboutPage() {
                 cardClass = "card-white shadow-md border-slate-100";
                 numClass = "text-[#EC4899]";
                 titleClass = "text-[#831843] font-bold";
-                descClass = "text-[#a2416b]";
+                descClass = "text-[#831843]/90";
               } else {
                 cardClass = "card-gold border-0";
                 numClass = "text-white/60";
@@ -138,7 +139,13 @@ export default function AboutPage() {
                 Our Leadership
               </span>
               <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-                The minds behind <span className="italic font-normal font-display text-[#0891B2]">your growth.</span>
+                The minds behind <span className="inline-flex items-center gap-[0.25em] px-[0.4em] py-[0.15em] rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[0.85em] font-normal italic font-display text-[#0891B2] align-middle">
+                  <span className="relative inline-block h-[0.75em] w-[0.75em] rounded-full overflow-hidden border border-white/20 shrink-0">
+                    <Image src={tcLogo} alt="Comridge Logo" fill className="object-cover" />
+                  </span>
+                  <Sparkles className="h-[0.7em] w-[0.7em] text-[#0891B2] shrink-0" />
+                  your growth.
+                </span>
               </h2>
               <p className="text-sm md:text-base text-[#FBCFE8] leading-relaxed max-w-sm mx-auto">
                 Meet the specialists engineering your customer acquisition, checkouts, and content pipelines.
@@ -187,7 +194,7 @@ export default function AboutPage() {
                 linkColor = "text-white hover:underline";
               } else {
                 cardClass = "card-white border-slate-100 shadow-md";
-                textClass = "text-[#a2416b]";
+                textClass = "text-[#831843]/90";
                 titleClass = "text-[#831843]";
                 linkColor = "text-[#EC4899] hover:text-[#F472B6]";
               }
