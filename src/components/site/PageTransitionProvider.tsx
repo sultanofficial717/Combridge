@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState, startTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import Lenis from "lenis";
@@ -217,7 +217,11 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
     }
 
     tl.call(() => {
-      router.push(href);
+      setTimeout(() => {
+        startTransition(() => {
+          router.push(href);
+        });
+      }, 20);
     });
   };
 
@@ -271,45 +275,50 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
 
     if (!screenRef.current) return;
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        isTransitioningRef.current = false;
-        setIsTransitioning(false);
-        lenisRef.current?.scrollTo(0, { immediate: true });
-        lenisRef.current?.start();
-        if (containerRef.current) {
-          gsap.set(containerRef.current, { visibility: "hidden", zIndex: -1, pointerEvents: "none" });
-        }
-      },
-    });
+    // Defer timeline creation to allow the new page component to mount
+    const timer = setTimeout(() => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          isTransitioningRef.current = false;
+          setIsTransitioning(false);
+          lenisRef.current?.scrollTo(0, { immediate: true });
+          lenisRef.current?.start();
+          if (containerRef.current) {
+            gsap.set(containerRef.current, { visibility: "hidden", zIndex: -1, pointerEvents: "none" });
+          }
+        },
+      });
 
-    const onceInElements = document.querySelectorAll("main .once-in");
-    const hasOnceIn = onceInElements.length > 0;
+      const onceInElements = document.querySelectorAll("main .once-in");
+      const hasOnceIn = onceInElements.length > 0;
 
-    tl.set(containerRef.current, { visibility: "visible", zIndex: 9999, pointerEvents: "all" });
-    tl.set(screenRef.current, { yPercent: 0, force3D: true });
-    
-    if (hasOnceIn) {
-      tl.set(onceInElements, { y: window.innerWidth > 540 ? "50vh" : "10vh" });
-    }
+      tl.set(containerRef.current, { visibility: "visible", zIndex: 9999, pointerEvents: "all" });
+      tl.set(screenRef.current, { yPercent: 0, force3D: true });
+      
+      if (hasOnceIn) {
+        tl.set(onceInElements, { y: window.innerWidth > 540 ? "50vh" : "10vh" });
+      }
 
-    // Slide up and away
-    tl.to(screenRef.current, { yPercent: -114, duration: 0.8, ease: "power3.inOut", force3D: true }, "+=0.1");
-    
-    if (bottomCurveRef.current) {
-      tl.to(bottomCurveRef.current, { scaleY: 0, duration: 0.85, ease: "power3.inOut" }, "=-.6");
-    }
+      // Slide up and away
+      tl.to(screenRef.current, { yPercent: -114, duration: 0.8, ease: "power3.inOut", force3D: true }, "+=0.1");
+      
+      if (bottomCurveRef.current) {
+        tl.to(bottomCurveRef.current, { scaleY: 0, duration: 0.85, ease: "power3.inOut" }, "=-.6");
+      }
 
-    if (hasOnceIn) {
-      tl.to(onceInElements, { duration: 1, y: "0vh", stagger: 0.05, ease: "expo.out", clearProps: "all" }, "=-.8");
-    }
+      if (hasOnceIn) {
+        tl.to(onceInElements, { duration: 1, y: "0vh", stagger: 0.05, ease: "expo.out", clearProps: "all" }, "=-.8");
+      }
 
-    tl.set("html", { cursor: "auto" }, "=-.6");
-    tl.set(screenRef.current, { yPercent: 114 });
+      tl.set("html", { cursor: "auto" }, "=-.6");
+      tl.set(screenRef.current, { yPercent: 114 });
 
-    if (bottomCurveRef.current) {
-      tl.set(bottomCurveRef.current, { scaleY: window.innerWidth > 540 ? 1 : 0.5 });
-    }
+      if (bottomCurveRef.current) {
+        tl.set(bottomCurveRef.current, { scaleY: window.innerWidth > 540 ? 1 : 0.5 });
+      }
+    }, 150); // 150ms delay gives Next.js/React plenty of time to mount the new page's DOM
+
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   return (
