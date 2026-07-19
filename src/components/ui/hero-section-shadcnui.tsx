@@ -198,37 +198,40 @@ export function HeroSection() {
                 </div>
               </motion.div>
             ) : (
-              /* Premium Video Showcase overlay */
+              /* Full Screen Video Showcase */
               <motion.div
                 key="video-reveal"
-                initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-[90vw] max-w-[850px] aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(29,78,216,0.25)] bg-black z-10"
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={
+                  introState === "fadeout"
+                    ? { opacity: 0, scale: 5, filter: "blur(12px)" }
+                    : { opacity: 1, scale: 1, filter: "blur(0px)" }
+                }
+                transition={{
+                  duration: introState === "fadeout" ? 1.0 : 0.8,
+                  ease: introState === "fadeout" ? [0.7, 0, 0.3, 1] : [0.16, 1, 0.3, 1]
+                }}
+                className="absolute inset-0 w-full h-full bg-black z-20 overflow-hidden flex items-center justify-center"
               >
-                {/* Ambient edge glow framing */}
-                <div className="absolute inset-0 border border-white/5 rounded-3xl pointer-events-none z-30" />
-                <div className="absolute -inset-[1px] bg-gradient-to-tr from-[#EC4899]/30 to-[#0891B2]/30 rounded-3xl blur-[2px] opacity-60 pointer-events-none" />
-
                 <video
-                  src="/intro.webm"
+                  src="/intro.mp4"
                   autoPlay
                   muted
                   playsInline
                   onEnded={() => {
                     setIntroState("fadeout");
-                    setTimeout(() => setIntroState("complete"), 1000); // 1s slide out
+                    setTimeout(() => setIntroState("complete"), 1100);
                   }}
-                  className="w-full h-full object-cover relative z-20"
+                  className="w-full h-full object-cover relative z-10"
                 />
-                {/* Skip Intro button with neon hover glow */}
+                
+                {/* Skip Showcase button with neon hover glow */}
                 <button
                   onClick={() => {
                     setIntroState("fadeout");
-                    setTimeout(() => setIntroState("complete"), 1000);
+                    setTimeout(() => setIntroState("complete"), 1100);
                   }}
-                  className="absolute bottom-6 right-6 bg-black/60 hover:bg-black/80 hover:text-[#EC4899] border border-white/10 hover:border-[#EC4899]/50 text-white text-xs font-semibold px-5 py-2.5 rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer z-50 shadow-lg tracking-wider"
+                  className="absolute bottom-10 right-10 bg-black/60 hover:bg-black/85 hover:text-[#EC4899] border border-white/10 hover:border-[#EC4899]/50 text-white text-xs font-semibold px-6 py-3 rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer z-50 shadow-2xl tracking-widest uppercase"
                 >
                   Skip Showcase
                 </button>
