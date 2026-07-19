@@ -316,10 +316,10 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
     <TransitionContext.Provider value={{ isTransitioning, lenisRef, triggerTransition }}>
       {/* Preloader Elements */}
       <div ref={containerRef} className="loading-container fixed inset-0 z-[9999] pointer-events-none">
-        <div ref={screenRef} className="loading-screen w-full h-full bg-[#050e26] relative flex flex-col justify-between overflow-hidden">
+        <div ref={screenRef} className="loading-screen w-full h-full bg-[#831843] relative flex flex-col justify-between overflow-hidden">
           {/* Top Curve */}
           <div ref={topCurveRef} className="rounded-div-wrap top w-full h-[10vh] absolute top-[-4%] left-0 transform origin-top scale-y-[-1] z-[2]">
-            <div className="rounded-div bg-[#050e26] w-[154%] h-[750%] absolute left-1/2 transform -translate-x-1/2 -translate-y-[86.666%] rounded-b-[30%]" />
+            <div className="rounded-div bg-[#831843] w-[154%] h-[750%] absolute left-1/2 transform -translate-x-1/2 -translate-y-[86.666%] rounded-b-[30%]" />
           </div>
 
           {/* Core Preloader Words */}
@@ -332,18 +332,18 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
                 } ${index === WORDS.length - 1 ? "home-active-last" : ""}`}
               >
                 {w}
-                <span className="dot inline-block ml-1 w-3.5 h-3.5 bg-[#e5b842]" />
+                <span className="dot inline-block ml-1 w-3.5 h-3.5 bg-[#0891B2]" />
               </div>
             ))}
             <div className="active text-white text-4xl md:text-6xl font-light tracking-wide absolute top-0 left-1/2 transform -translate-x-1/2 hidden whitespace-nowrap">
               {getPageTitle(pathname)}
-              <span className="dot inline-block ml-1 w-3.5 h-3.5 bg-[#e5b842]" />
+              <span className="dot inline-block ml-1 w-3.5 h-3.5 bg-[#0891B2]" />
             </div>
           </div>
 
           {/* Bottom Curve */}
           <div ref={bottomCurveRef} className="rounded-div-wrap bottom w-full h-[10vh] absolute bottom-0 left-0 z-[2] transform translate-y-[99%] origin-top">
-            <div className="rounded-div bg-[#050e26] w-[154%] h-[750%] absolute left-1/2 transform -translate-x-1/2 -translate-y-[86.666%] rounded-t-[30%]" />
+            <div className="rounded-div bg-[#831843] w-[154%] h-[750%] absolute left-1/2 transform -translate-x-1/2 -translate-y-[86.666%] rounded-t-[30%]" />
           </div>
         </div>
       </div>

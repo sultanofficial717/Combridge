@@ -2,108 +2,105 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, BarChart3, ShoppingBag, Users, Zap } from "lucide-react";
+import { Sparkles, ArrowRight, ShoppingBag, BarChart3, Users, Zap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { HeadingReveal } from "@/components/site/HeadingReveal";
 
-const cardData = [
+const debitCardStates = [
   {
     id: 1,
     title: "Social Commerce",
     metric: "+182% Sales",
-    desc: "Shopify & Instagram checkout",
-    icon: ShoppingBag,
-    color: "#050e26",
-    className: "card-gold",
-    chartColor: "#050e26",
-    chart: [30, 45, 35, 60, 85, 70, 95],
+    subtitle: "Shopify & TikTok integrations",
+    number: "8842 9182 3840 2026",
+    holder: "MUHAMMAD SULTAN",
+    brand: "COMMERCE PLATINUM",
+    bgGradient: "linear-gradient(135deg, #EC4899 0%, #F472B6 50%, #831843 100%)",
+    shadowColor: "rgba(236, 72, 153, 0.35)",
+    source: "Threads & Co. Case Study Q4",
   },
   {
     id: 2,
-    title: "Paid Media & Ads",
+    title: "Paid Advertising",
     metric: "4.8x ROAS",
-    desc: "Meta & TikTok acquisitions",
-    icon: BarChart3,
-    color: "#e5b842",
-    className: "card-royalblue",
-    chartColor: "#e5b842",
-    chart: [20, 30, 50, 40, 75, 90, 110],
+    subtitle: "Meta & TikTok Acquisitions",
+    number: "4020 6384 9281 3720",
+    holder: "COMRIDGE GROWTH",
+    brand: "ROAS SIGNATURE",
+    bgGradient: "linear-gradient(135deg, #0891B2 0%, #06b6d4 50%, #0e7490 100%)",
+    shadowColor: "rgba(8, 145, 178, 0.35)",
+    source: "Glow & Co. Meta/TikTok Audit",
   },
   {
     id: 3,
-    title: "Creator Program",
+    title: "Creator Network",
     metric: "2.4M Reach",
-    desc: "Curated performance collabs",
-    icon: Users,
-    color: "#1d4ed8",
-    className: "card-white",
-    chartColor: "#1d4ed8",
-    chart: [40, 35, 55, 65, 80, 75, 100],
+    subtitle: "Pakistan Creator Placements",
+    number: "7291 3820 4910 8822",
+    holder: "CREATIVE VOICE",
+    brand: "INFLUENCER VIP",
+    bgGradient: "linear-gradient(135deg, #831843 0%, #a21caf 50%, #581c87 100%)",
+    shadowColor: "rgba(131, 24, 67, 0.35)",
+    source: "Glow & Co. Placement Campaign",
   },
   {
     id: 4,
-    title: "Growth Studio",
-    metric: "Scale-up",
-    desc: "Visibility to revenue funnel",
-    icon: Zap,
-    color: "#ffffff",
-    className: "card-royalblue border-dashed border-[#e5b842]/40",
-    chartColor: "#ffffff",
-    chart: [15, 25, 45, 60, 55, 85, 120],
+    title: "Growth Strategy",
+    metric: "Scale-up Flow",
+    subtitle: "Visibility to Revenue Loop",
+    number: "5020 9382 1290 4821",
+    holder: "GROWTH LOOP",
+    brand: "STRATEGY PRESTIGE",
+    bgGradient: "linear-gradient(135deg, #e5b842 0%, #f59e0b 50%, #d97706 100%)",
+    shadowColor: "rgba(229, 184, 66, 0.35)",
+    source: "Growth Studio Framework Audit",
   },
 ];
 
 export function HeroSection() {
-  const [dropping, setDropping] = useState(false);
-  const [cardList, setCardList] = useState([0, 1, 2, 3]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  // Card slide-out dropping loop
+  // Auto-cycle debit card details and color gradient
   useEffect(() => {
     const interval = setInterval(() => {
-      setDropping(true);
-  
-      setTimeout(() => {
-        setCardList((prev) => {
-          const next = [...prev];
-          const last = next.pop()!;
-          next.unshift(last); // Put the front card at the back of the stack
-          return next;
-        });
-        setDropping(false);
-      }, 800);
-    }, 3500);
+      setActiveIndex((prev) => (prev + 1) % debitCardStates.length);
+    }, 3800); // changes details and background gradient every 3.8 seconds
 
     return () => clearInterval(interval);
   }, []);
 
+  const currentCard = debitCardStates[activeIndex];
+
   return (
-    <section className="hero-sections relative min-h-[calc(100vh-4rem)] bg-[#050e26] text-white overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
-      {/* Glow Effects */}
+    <section className="hero-sections relative min-h-[calc(100vh-4rem)] bg-[#FDF2F8] text-[#831843] overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+      {/* Decorative Background Glows */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-[-10%] left-[-10%] h-[600px] w-[600px] rounded-full bg-[#2563eb]/10 blur-[130px]" />
-        <div className="absolute right-[-10%] bottom-[-10%] h-[600px] w-[600px] rounded-full bg-[#e5b842]/8 blur-[130px]" />
+        <div className="absolute top-[-10%] left-[-10%] h-[600px] w-[600px] rounded-full bg-[#EC4899]/10 blur-[130px]" />
+        <div className="absolute right-[-10%] bottom-[-10%] h-[600px] w-[600px] rounded-full bg-[#0891B2]/5 blur-[130px]" />
       </div>
 
       <div className="container-editorial relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
         {/* Left Content Column */}
         <div className="w-full lg:w-[58%] text-left space-y-8 once-in">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4.5 py-2 text-xs md:text-sm font-medium text-[#e5b842] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FBCFE8] bg-white/60 px-4.5 py-2 text-xs md:text-sm font-semibold text-[#EC4899] backdrop-blur-md shadow-sm">
             <Sparkles className="h-4 w-4" />
             Growth partner for emerging brands
           </div>
 
-          <h1 className="text-balance text-5xl md:text-7xl xl:text-8xl font-bold tracking-tight leading-[1.08] lg:leading-[1.12]">
-            From <span className="italic font-normal font-display text-[#e5b842]">Visibility</span>
-            <br />
-            &amp; Growth to Revenue.
-          </h1>
+          <HeadingReveal
+            lines={["Turning visibility", "into revenue."]}
+            highlightWords={["revenue."]}
+            className="text-5xl md:text-7xl xl:text-8xl font-bold tracking-tight leading-[1.08] lg:leading-[1.12]"
+          />
 
-          <p className="max-w-xl text-base md:text-lg lg:text-xl text-[#B5B5B5] leading-relaxed">
+          <p className="max-w-xl text-base md:text-lg lg:text-xl text-[#831843]/80 leading-relaxed">
             We connect audience building, content production, ad spend and checkout flows into one measurable growth system.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
             <a
               href="/contact"
-              className="group button-slide inline-flex items-center justify-center gap-2 rounded-full bg-[#e5b842] text-black font-semibold text-base px-8 py-4 transition-all hover:bg-[#d4a32c] shadow-[0_4px_25px_rgba(229,184,66,0.25)]"
+              className="group button-slide inline-flex items-center justify-center gap-2 rounded-full bg-[#0891B2] text-white font-semibold text-base px-8 py-4 transition-all hover:bg-[#0e7490] shadow-[0_4px_25px_rgba(8,145,178,0.25)] cursor-pointer"
             >
               <div className="button-text-wrapper flex items-center gap-2">
                 <span className="button-text flex items-center gap-2">
@@ -118,22 +115,22 @@ export function HeroSection() {
             </a>
             <a
               href="/services"
-              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 text-white hover:bg-white/10 font-semibold text-base px-8 py-4 transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[#FBCFE8] bg-white text-[#831843] hover:bg-[#FDF2F8]/40 font-semibold text-base px-8 py-4 transition-colors"
             >
               View services
             </a>
           </div>
 
           {/* Social Proof Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10 max-w-lg">
+          <div className="grid grid-cols-3 gap-6 pt-10 border-t border-[#FBCFE8]/40 max-w-lg">
             {[
               { val: "6", lbl: "Growth Pillars" },
               { val: "10+", lbl: "Sales Channels" },
               { val: "100%", lbl: "Execution Focus" },
             ].map((s, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="text-2xl md:text-3xl font-bold text-white">{s.val}</div>
-                <div className="text-[10px] md:text-xs uppercase tracking-widest text-[#9db2e6]">
+                <div className="text-2xl md:text-3xl font-bold text-[#831843]">{s.val}</div>
+                <div className="text-[10px] md:text-xs uppercase tracking-widest text-[#EC4899]">
                   {s.lbl}
                 </div>
               </div>
@@ -141,90 +138,95 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Media Cards Stack Column */}
-        <div className="relative w-full max-w-[340px] md:max-w-[380px] lg:max-w-none lg:w-[42%] h-[460px] flex items-center justify-center">
-          <div className={`homeHeader__mediaCards relative w-[280px] h-[360px] z-10 ${dropping ? "dropping" : ""}`}>
-            {cardList.map((cardIndex, stackPosition) => {
-              const card = cardData[cardIndex];
-              const Icon = card.icon;
-              const isFront = stackPosition === 3;
-              const isMiddleFront = stackPosition === 2;
-              const isMiddleBack = stackPosition === 1;
-              const isBack = stackPosition === 0;
+        {/* Right Animated Debit Card Column */}
+        <div className="relative w-full max-w-[420px] lg:w-[42%] h-[380px] flex items-center justify-center">
+          <motion.div
+            animate={{
+              background: currentCard.bgGradient,
+              boxShadow: `0 30px 60px -15px ${currentCard.shadowColor}`,
+            }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
+            className="relative w-full aspect-[1.58/1] rounded-[2.2rem] p-6 md:p-8 text-white border border-white/20 overflow-hidden group flex flex-col justify-between shadow-2xl"
+          >
+            {/* Holographic light reflect overlay */}
+            <div className="absolute -inset-y-20 -inset-x-40 bg-gradient-to-r from-transparent via-white/10 to-transparent rotate-45 group-hover:translate-x-[450px] transition-transform duration-1000 ease-out pointer-events-none" />
 
-              // Compute stack styles
-              let rotate = 0;
-              let scale = 1;
-              let zIndex = stackPosition;
-              let opacity = 1;
-
-              if (isFront) {
-                rotate = -8;
-                scale = 1;
-              } else if (isMiddleFront) {
-                rotate = 0;
-                scale = 0.95;
-              } else if (isMiddleBack) {
-                rotate = 8;
-                scale = 0.9;
-              } else if (isBack) {
-                rotate = 16;
-                scale = 0.85;
-                opacity = dropping ? 0 : 0.6; // Fade in from the back when dropping
-              }
-
-              return (
-                <div
-                  key={card.id}
-                  className={`homeHeader__mediaCard absolute inset-0 w-full h-full rounded-[2rem] p-6 shadow-2xl flex flex-col justify-between transition-all duration-700 ease-out origin-center ${
-                    card.className
-                  } ${
-                    isFront && dropping ? "drop opacity-0 translate-y-[380px] rotate-[20deg] scale-90" : ""
-                  }`}
-                  style={{
-                    transform: isFront && dropping ? undefined : `rotate(${rotate}deg) scale(${scale})`,
-                    zIndex,
-                    opacity: isFront && dropping ? undefined : opacity,
-                    pointerEvents: isFront ? "auto" : "none",
-                  }}
-                >
-                  {/* Card Header */}
-                  <div className="flex justify-between items-start">
-                    <div className="p-3.5 rounded-2xl bg-[#050e26]/10 border border-[#050e26]/10">
-                      <Icon className="h-6 w-6" style={{ color: card.chartColor }} />
-                    </div>
-                    <span
-                      className="text-sm font-semibold px-3 py-1.5 rounded-full bg-[#050e26]/5 border border-[#050e26]/10"
-                      style={{ color: card.color }}
-                    >
-                      {card.metric}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                className="h-full flex flex-col justify-between w-full relative z-10"
+              >
+                {/* Card Header: Brand & Contactless Icon */}
+                <div className="flex justify-between items-start">
+                  <div>
+                    <span className="font-display font-black text-sm tracking-wider text-white">COMRIDGE</span>
+                    <span className="block text-[7px] font-mono opacity-80 uppercase tracking-widest mt-0.5">
+                      {currentCard.brand}
                     </span>
                   </div>
 
-                  {/* Card Body & Title */}
-                  <div className="space-y-2.5">
-                    <h3 className="text-2xl font-bold tracking-tight">{card.title}</h3>
-                    <p className="text-xs leading-relaxed">{card.desc}</p>
+                  {/* Contactless symbol */}
+                  <svg className="h-5 w-5 opacity-80 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="2" fill="currentColor" />
+                    <path d="M15.5 8.5a5 5 0 010 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M18.5 5.5a9 9 0 010 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </div>
+
+                {/* EMV Chip & Metric Badge */}
+                <div className="flex justify-between items-center mt-1">
+                  {/* Golden EMV Chip */}
+                  <div className="w-11 h-8 rounded bg-gradient-to-br from-[#ffd700] via-[#e5b842] to-[#b8860b] relative flex items-center justify-center border border-yellow-600/30 overflow-hidden shadow-inner">
+                    <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-20">
+                      <div className="border-r border-b border-black"></div>
+                      <div className="border-r border-b border-black"></div>
+                      <div className="border-b border-black"></div>
+                      <div className="border-r border-b border-black"></div>
+                      <div className="border-r border-b border-black"></div>
+                      <div className="border-b border-black"></div>
+                      <div className="border-r border-black"></div>
+                      <div className="border-r border-black"></div>
+                      <div></div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 text-white border border-white/20 shadow-sm backdrop-blur-sm">
+                    {currentCard.metric}
+                  </span>
+                </div>
+
+                {/* Card Numbers & Validation */}
+                <div className="space-y-3">
+                  {/* Card Numbers */}
+                  <div className="font-mono text-base md:text-lg tracking-[0.18em] text-white/95">
+                    {currentCard.number}
                   </div>
 
-                  {/* Card Custom Inline Chart Visualization */}
-                  <div className="h-20 w-full flex items-end gap-1.5 pt-4 border-t border-[#050e26]/10">
-                    {card.chart.map((val, barIdx) => (
-                      <div
-                        key={barIdx}
-                        className="flex-1 rounded-t-sm transition-all duration-500"
-                        style={{
-                          height: `${(val / 120) * 100}%`,
-                          opacity: barIdx === card.chart.length - 1 ? 1 : 0.2 + barIdx * 0.1,
-                          backgroundColor: card.chartColor,
-                        }}
-                      />
-                    ))}
+                  <div className="flex justify-between items-end">
+                    <div className="space-y-0.5">
+                      <span className="block text-[6px] font-mono opacity-80 uppercase tracking-widest leading-none">Cardholder</span>
+                      <span className="font-mono text-xs font-semibold tracking-wider text-white">
+                        {currentCard.holder}
+                      </span>
+                    </div>
+                    <div className="text-right space-y-0.5">
+                      <span className="block text-[6px] font-mono opacity-80 uppercase tracking-widest leading-none">Valid Thru</span>
+                      <span className="font-mono text-xs font-semibold tracking-wider text-white">12/30</span>
+                    </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Card Footer: Detail & Source */}
+                <div className="pt-2 border-t border-white/20 flex justify-between items-center text-[7.5px] font-mono">
+                  <span className="text-white font-bold uppercase tracking-wider">{currentCard.title}</span>
+                  <span className="opacity-80 tracking-wider font-semibold truncate max-w-[170px]">{currentCard.subtitle}</span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
     </section>

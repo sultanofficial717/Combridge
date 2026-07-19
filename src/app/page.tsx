@@ -10,11 +10,7 @@ import {
   BarChart3,
   Users,
   Calendar,
-  Check,
-  Target,
-  LineChart,
-  MessageSquare,
-  HelpCircle
+  Check
 } from "lucide-react";
 
 import { CTASection } from "@/components/site/CTASection";
@@ -33,33 +29,6 @@ const services = [
   { icon: Calendar, title: "Events & Activations", copy: "Launches, exhibitions and corporate marketing with on-ground execution." },
 ];
 
-const process = [
-  { n: "01", t: "Brand Assessment", d: "Audit market position, digital presence and growth bottlenecks." },
-  { n: "02", t: "Opportunity Analysis", d: "Audience profiling, competitor gaps and revenue potential mapping." },
-  { n: "03", t: "Strategy Development", d: "A custom roadmap across branding, marketing, content and sales." },
-  { n: "04", t: "Execution", d: "Content production, campaign management, community and ads." },
-  { n: "05", t: "Sales Optimization", d: "Conversion, order handling and customer retention systems." },
-  { n: "06", t: "Reporting", d: "Monthly reports on revenue, customers and what to do next." },
-];
-
-const faqs = [
-  {
-    q: "How does Comridge help brands scale sales?",
-    a: "We align your digital channels. Instead of separating your content, advertising, and checkouts, we connect them into a single growth system. We handle your performance ads, creator collaborations, and storefront checkouts to make sure every visitor is funneled directly into a customer."
-  },
-  {
-    q: "What is Social Commerce and how do you implement it?",
-    a: "Social Commerce is selling products directly within social media platforms. We design and integrate native shopping setups across Instagram, TikTok, and WhatsApp, linking them to your Shopify or ERP backends so customers can checkout in one tap without leaving the social app."
-  },
-  {
-    q: "How do you align content with paid advertising?",
-    a: "Our Content Studio produces short-form videos, product films, and hooks specifically tailored for ad placements. We run creative testing matrices in Meta and TikTok campaigns, scaling high-performing hooks dynamically based on real ROAS rather than vanity engagement metrics."
-  },
-  {
-    q: "How long does it take to see measurable growth?",
-    a: "While brand positioning builds over time, paid campaigns and checkout optimizations typically show changes in customer conversion and order volumes within the first 30 days. We provide complete transparent reports on your sales dashboard monthly."
-  }
-];
 
 const caseStudies = [
   {
@@ -119,23 +88,23 @@ export default function HomePage() {
         <div className="container-editorial">
           <div className="grid gap-16 md:grid-cols-[1fr_1.4fr] md:gap-24 items-end">
             <Reveal>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] eyebrow">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EC4899]/10 border border-[#EC4899]/20 text-xs font-semibold uppercase tracking-wider text-[#EC4899] eyebrow">
                 Our Capabilities
               </span>
-              <h2 className="mt-6 text-balance text-5xl md:text-7xl leading-[1.05] font-bold text-[#050e26]">
+              <h2 className="mt-6 text-balance text-5xl md:text-7xl leading-[1.05] font-bold text-[#831843]">
                 We help you build <br />
                 and scale your brand. <br />
-                <span className="italic font-normal font-display text-[#1d4ed8]">All in one place!</span>
+                <span className="italic font-normal font-display text-[#EC4899]">All in one place!</span>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
               <div className="space-y-6">
-                <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl">
+                <p className="text-lg md:text-xl text-[#a2416b] leading-relaxed max-w-xl">
                   You need a partner who gets your business and covers everything. From social commerce checkouts to paid campaigns and scroll-stopping creative films, you can rely on us.
                 </p>
                 <Link
                   href="/services"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#1d4ed8] hover:text-[#2563eb] transition-colors"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#EC4899] hover:text-[#F472B6] transition-colors"
                 >
                   See All Services
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -155,22 +124,22 @@ export default function HomePage() {
 
               if (i % 3 === 0) {
                 cardClass = "card-royalblue border-0";
-                iconClass = "bg-[#e5b842]/15 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
-                numClass = "text-[#9db2e6]/70";
+                iconClass = "bg-[#0891B2]/15 text-[#0891B2] group-hover:bg-[#0891B2] group-hover:text-white";
+                numClass = "text-[#FBCFE8]/70";
                 titleClass = "text-white";
-                copyClass = "text-[#9db2e6]";
+                copyClass = "text-[#F1EEF5]";
               } else if (i % 3 === 1) {
                 cardClass = "card-white shadow-md border-slate-100";
-                iconClass = "bg-[#1d4ed8]/10 text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white";
-                numClass = "text-slate-400";
-                titleClass = "text-[#050e26]";
-                copyClass = "text-slate-600";
+                iconClass = "bg-[#EC4899]/10 text-[#EC4899] group-hover:bg-[#EC4899] group-hover:text-white";
+                numClass = "text-[#a2416b]";
+                titleClass = "text-[#831843]";
+                copyClass = "text-[#a2416b]";
               } else {
                 cardClass = "card-gold border-0";
-                iconClass = "bg-[#050e26]/10 text-[#050e26] group-hover:bg-[#050e26] group-hover:text-white";
-                numClass = "text-[#050e26]/60";
-                titleClass = "text-[#050e26]";
-                copyClass = "text-[#0c1633]/90";
+                iconClass = "bg-white/10 text-white group-hover:bg-white group-hover:text-[#0891B2]";
+                numClass = "text-white/60";
+                titleClass = "text-white";
+                copyClass = "text-[#e0f2fe]/90";
               }
 
               return (
@@ -198,18 +167,18 @@ export default function HomePage() {
       <Marquee items={["Social Commerce", "Brand Growth", "Content Studio", "Paid Media", "Sales Systems", "Market Research"]} />
 
       {/* SECTION 6: Problem & Solution Alignment */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#050e26] to-[#0a183d] py-28 md:py-40 border-y border-white/5">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#831843] to-[#5c0628] py-28 md:py-40 border-y border-white/5">
         <div className="container-editorial">
           <div className="grid gap-16 md:grid-cols-2 md:gap-24">
-            {/* The Problem (Royal Blue / Dark Themed Column) */}
+            {/* The Problem (Burgundy / Dark Themed Column) */}
             <div className="space-y-8">
               <Reveal>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-wider text-[#9db2e6]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-wider text-[#FBCFE8]">
                   The Problem
                 </span>
                 <h2 className="mt-6 text-balance text-4xl md:text-5xl font-bold leading-tight text-white">
                   Great products <br />
-                  <span className="italic font-normal font-display text-[#e5b842]">go unseen</span> every day.
+                  <span className="italic font-normal font-display text-[#0891B2]">go unseen</span> every day.
                 </h2>
               </Reveal>
 
@@ -221,23 +190,23 @@ export default function HomePage() {
                 ].map((t, i) => (
                   <Reveal key={i} delay={i * 0.08}>
                     <div className="flex gap-4 border-t border-white/5 pt-6 group">
-                      <span className="font-mono text-sm text-[#e5b842] transition-transform duration-300 group-hover:scale-110">0{i + 1}</span>
-                      <p className="text-base text-[#B5B5B5] leading-relaxed">{t}</p>
+                      <span className="font-mono text-sm text-[#0891B2] transition-transform duration-300 group-hover:scale-110">0{i + 1}</span>
+                      <p className="text-base text-[#F1EEF5] leading-relaxed">{t}</p>
                     </div>
                   </Reveal>
                 ))}
               </div>
             </div>
 
-            {/* The Solution (Crisp White / Gold / Royal Blue Combo Cards Column) */}
+            {/* The Solution (Crisp White / Cyan / Pink Combo Cards Column) */}
             <div className="space-y-8">
               <Reveal>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5b842]/20 border border-[#e5b842]/30 text-xs font-semibold uppercase tracking-wider text-[#e5b842]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-xs font-semibold uppercase tracking-wider text-[#0891B2]">
                   The Solution
                 </span>
                 <h2 className="mt-6 text-balance text-4xl md:text-5xl font-bold leading-tight text-white">
                   A growth partner, <br />
-                  <span className="italic font-normal font-display text-[#e5b842]">not a vendor.</span>
+                  <span className="italic font-normal font-display text-[#0891B2]">not a vendor.</span>
                 </h2>
               </Reveal>
 
@@ -250,10 +219,10 @@ export default function HomePage() {
                 ].map(([t, d], i) => (
                   <Reveal key={t} delay={i * 0.06}>
                     <div className="card-white flex items-start gap-4 p-5 rounded-2xl border-0 shadow-lg">
-                      <Check size={20} className="mt-1 text-[#2563eb] shrink-0 font-bold" />
+                      <Check size={20} className="mt-1 text-[#EC4899] shrink-0 font-bold" />
                       <div>
-                        <h3 className="text-lg font-bold text-[#050e26] tracking-tight">{t}</h3>
-                        <p className="mt-1 text-xs text-slate-600 leading-relaxed">{d}</p>
+                        <h3 className="text-lg font-bold text-[#831843] tracking-tight">{t}</h3>
+                        <p className="mt-1 text-xs text-[#a2416b] leading-relaxed">{d}</p>
                       </div>
                     </div>
                   </Reveal>
@@ -269,13 +238,13 @@ export default function HomePage() {
         <div className="container-editorial">
           <div className="text-center max-w-3xl mx-auto space-y-6">
             <Reveal>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] eyebrow">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EC4899]/10 border border-[#EC4899]/20 text-xs font-semibold uppercase tracking-wider text-[#EC4899] eyebrow">
                 Case Studies
               </span>
-              <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#050e26]">
-                Real Results. <span className="italic font-normal font-display text-[#1d4ed8]">Proven Scaling.</span>
+              <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#831843]">
+                Real Results. <span className="italic font-normal font-display text-[#EC4899]">Proven Scaling.</span>
               </h2>
-              <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto">
+              <p className="mt-4 text-base md:text-lg text-[#a2416b] leading-relaxed max-w-xl mx-auto">
                 We design and execute integrated growth funnels that drive sales, not just impressions. Take an inside look at how we scale brands.
               </p>
             </Reveal>
@@ -298,42 +267,42 @@ export default function HomePage() {
               if (i === 0) {
                 // Royal Blue Theme
                 cardClass = "card-royalblue border-0";
-                borderQuoteClass = "border-l-2 border-[#e5b842]/45 pl-4";
+                borderQuoteClass = "border-l-2 border-[#0891B2]/45 pl-4";
                 titleClass = "text-white font-bold text-2xl font-display";
-                eyebrowClass = "text-[#e5b842] font-mono text-[10px] uppercase tracking-wider font-semibold";
-                statClass = "text-[#e5b842] font-extrabold text-5xl font-display leading-none";
+                eyebrowClass = "text-[#0891B2] font-mono text-[10px] uppercase tracking-wider font-semibold";
+                statClass = "text-[#0891B2] font-extrabold text-5xl font-display leading-none";
                 statLabelClass = "text-white text-xs font-semibold uppercase tracking-wider mt-1";
-                subStatClass = "text-[#9db2e6] text-xs font-mono mt-0.5";
-                copyClass = "text-[#9db2e6] text-sm leading-relaxed";
+                subStatClass = "text-[#FBCFE8] text-xs font-mono mt-0.5";
+                copyClass = "text-[#F1EEF5] text-sm leading-relaxed";
                 quoteTextClass = "text-white/95 text-sm italic leading-relaxed";
                 authorClass = "text-white font-bold text-xs";
-                roleClass = "text-[#9db2e6] text-[10px] uppercase tracking-wider";
+                roleClass = "text-[#FBCFE8] text-[10px] uppercase tracking-wider";
               } else if (i === 1) {
                 // Gold Theme
                 cardClass = "card-gold border-0";
-                borderQuoteClass = "border-l-2 border-[#050e26]/30 pl-4";
-                titleClass = "text-[#050e26] font-bold text-2xl font-display";
-                eyebrowClass = "text-slate-900 font-mono text-[10px] uppercase tracking-wider font-bold";
-                statClass = "text-[#050e26] font-extrabold text-5xl font-display leading-none";
-                statLabelClass = "text-[#050e26] text-xs font-bold uppercase tracking-wider mt-1";
-                subStatClass = "text-slate-800 text-xs font-mono mt-0.5";
-                copyClass = "text-[#0c1633]/90 text-sm leading-relaxed";
-                quoteTextClass = "text-[#050e26]/95 text-sm italic leading-relaxed";
-                authorClass = "text-[#050e26] font-bold text-xs";
-                roleClass = "text-slate-800 text-[10px] uppercase tracking-wider";
+                borderQuoteClass = "border-l-2 border-white/30 pl-4";
+                titleClass = "text-white font-bold text-2xl font-display";
+                eyebrowClass = "text-white/80 font-mono text-[10px] uppercase tracking-wider font-bold";
+                statClass = "text-white font-extrabold text-5xl font-display leading-none";
+                statLabelClass = "text-white text-xs font-bold uppercase tracking-wider mt-1";
+                subStatClass = "text-white/70 text-xs font-mono mt-0.5";
+                copyClass = "text-white/90 text-sm leading-relaxed";
+                quoteTextClass = "text-white text-sm italic leading-relaxed";
+                authorClass = "text-white font-bold text-xs";
+                roleClass = "text-white/80 text-[10px] uppercase tracking-wider";
               } else {
                 // White Theme
                 cardClass = "card-white border-slate-100 shadow-lg";
-                borderQuoteClass = "border-l-2 border-[#1d4ed8]/30 pl-4";
-                titleClass = "text-[#050e26] font-bold text-2xl font-display";
-                eyebrowClass = "text-[#1d4ed8] font-mono text-[10px] uppercase tracking-wider font-semibold";
-                statClass = "text-[#1d4ed8] font-extrabold text-5xl font-display leading-none";
-                statLabelClass = "text-[#050e26] text-xs font-semibold uppercase tracking-wider mt-1";
-                subStatClass = "text-slate-500 text-xs font-mono mt-0.5";
-                copyClass = "text-slate-600 text-sm leading-relaxed";
-                quoteTextClass = "text-slate-700 text-sm italic leading-relaxed";
-                authorClass = "text-slate-900 font-bold text-xs";
-                roleClass = "text-slate-500 text-[10px] uppercase tracking-wider";
+                borderQuoteClass = "border-l-2 border-[#EC4899]/30 pl-4";
+                titleClass = "text-[#831843] font-bold text-2xl font-display";
+                eyebrowClass = "text-[#EC4899] font-mono text-[10px] uppercase tracking-wider font-semibold";
+                statClass = "text-[#EC4899] font-extrabold text-5xl font-display leading-none";
+                statLabelClass = "text-[#831843] text-xs font-semibold uppercase tracking-wider mt-1";
+                subStatClass = "text-[#a2416b] text-xs font-mono mt-0.5";
+                copyClass = "text-[#a2416b] text-sm leading-relaxed";
+                quoteTextClass = "text-[#831843] text-sm italic leading-relaxed";
+                authorClass = "text-[#831843] font-bold text-xs";
+                roleClass = "text-[#a2416b] text-[10px] uppercase tracking-wider";
               }
 
               return (
@@ -382,78 +351,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 9: Our Process */}
-      <section className="our-process bg-gradient-to-b from-[#0a183d] to-[#050e26] py-28 md:py-40 text-white relative border-t border-white/5">
-        <div className="container-editorial">
-          <div className="max-w-3xl space-y-6">
-            <Reveal>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5b842]/20 border border-[#e5b842]/30 text-xs font-semibold uppercase tracking-wider text-[#e5b842]">
-                Our Process
-              </span>
-              <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-                Our Growth Framework <br />
-                Is Built for <span className="italic font-normal font-display text-[#e5b842]">Revenue!</span>
-              </h2>
-              <p className="text-base md:text-lg text-[#9db2e6] max-w-xl leading-relaxed">
-                We streamline digital commerce and advertising with a structured, hassle-free approach. From initial assessment to monthly reporting, we ensure sustainable scale.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {process.map((p, i) => {
-              let cardClass = "";
-              let numClass = "";
-              let textClass = "";
-              let copyClass = "";
-
-              if (i % 3 === 0) {
-                cardClass = "card-white border-0";
-                numClass = "text-[#1d4ed8]";
-                textClass = "text-slate-900";
-                copyClass = "text-slate-600";
-              } else if (i % 3 === 1) {
-                cardClass = "card-royalblue border-0";
-                numClass = "text-[#e5b842]";
-                textClass = "text-white";
-                copyClass = "text-[#9db2e6]";
-              } else {
-                cardClass = "card-gold border-0";
-                numClass = "text-[#050e26]/60";
-                textClass = "text-slate-900";
-                copyClass = "text-slate-800";
-              }
-
-              return (
-                <Reveal key={p.n} delay={i * 0.05}>
-                  <div className={`relative h-full p-8 md:p-10 rounded-[2rem] flex flex-col justify-between ${cardClass}`}>
-                    <div>
-                      <div className="flex items-baseline justify-between border-b border-current/10 pb-4 mb-6">
-                        <span className={`font-display text-5xl font-bold ${numClass}`}>{p.n}</span>
-                        <span className="text-xs font-mono uppercase opacity-70">Stage</span>
-                      </div>
-                      <h3 className={`text-xl font-bold ${textClass}`}>{p.t}</h3>
-                      <p className={`mt-3 text-sm leading-relaxed ${copyClass}`}>{p.d}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* SECTION 10: CEO Block / Founders' Message */}
-      <section className="ceo-blocks py-28 md:py-40 bg-[#050e26] text-white border-t border-white/5">
+      <section className="ceo-blocks py-28 md:py-40 bg-[#831843] text-white border-t border-white/5">
         <div className="container-editorial">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] items-center">
             <Reveal>
               <div className="relative rounded-[2.5rem] overflow-hidden p-10 card-gold border-0 flex flex-col justify-between min-h-[300px]">
-                <span className="font-display text-9xl text-[#050e26]/10 absolute left-6 top-2 select-none">“</span>
-                <p className="text-xl md:text-2xl italic font-display text-center text-[#050e26] relative z-10 leading-relaxed font-semibold">
+                <span className="font-display text-9xl text-white/10 absolute left-6 top-2 select-none">“</span>
+                <p className="text-xl md:text-2xl italic font-display text-center text-white relative z-10 leading-relaxed font-semibold">
                   Many products fail not because they lack quality, but because they lack positioning.
                 </p>
-                <div className="text-center font-mono text-[10px] uppercase tracking-wider text-[#050e26]/70 mt-6 relative z-10">
+                <div className="text-center font-mono text-[10px] uppercase tracking-wider text-white/70 mt-6 relative z-10">
                   Comridge Core Philosophy
                 </div>
               </div>
@@ -461,90 +370,27 @@ export default function HomePage() {
 
             <Reveal delay={0.08}>
               <div className="space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-wider text-[#9db2e6]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-wider text-[#FBCFE8]">
                   A Note From Our Team
                 </span>
                 <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
                   Most marketing issues aren't visual; <br />
-                  <span className="italic font-normal font-display text-[#e5b842]">they're about flow.</span>
+                  <span className="italic font-normal font-display text-[#0891B2]">they're about flow.</span>
                 </h2>
-                <p className="text-base text-[#9db2e6] leading-relaxed">
+                <p className="text-base text-[#FBCFE8] leading-relaxed">
                   With years of scaling digital brands, we've seen what makes shoppers buy and what makes them click away. Most digital marketing issues aren't just about spending budget; they're about alignment. At Comridge, we align content, advertising, and checkout systems to turn visibility into revenue. Let's grow your sales.
                 </p>
                 <div className="flex items-center gap-4 pt-4">
-                  <div className="h-10 w-10 rounded-full bg-[#e5b842] text-black font-display font-bold flex items-center justify-center text-sm">
-                    TC
+                  <div className="h-10 w-10 rounded-full bg-[#0891B2] text-white font-display font-bold flex items-center justify-center text-sm">
+                    MS
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">The Comridge Team</h4>
-                    <p className="text-[10px] uppercase tracking-wider text-[#9db2e6]">Islamabad, Pakistan</p>
+                    <h4 className="text-sm font-bold text-white">Muhammad Sultan</h4>
+                    <p className="text-[10px] uppercase tracking-wider text-[#FBCFE8]">Founder & MD, Islamabad</p>
                   </div>
                 </div>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 11: FAQ Block */}
-      <section className="faq-blocks segment-white py-28 md:py-40 relative overflow-hidden border-t border-slate-100">
-        <div className="container-editorial">
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-            <div className="space-y-6">
-              <Reveal>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] eyebrow">
-                  Support
-                </span>
-                <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight text-[#050e26]">
-                  Got Questions? <br />
-                  <span className="italic font-normal font-display text-[#1d4ed8]">Let's Clear Things Up.</span>
-                </h2>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-sm">
-                  Find answers to common questions about our social commerce setup, advertising, and operational frameworks.
-                </p>
-                <div className="pt-4">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm text-[#050e26] hover:bg-slate-50 transition shadow-sm font-medium"
-                  >
-                    See FAQ <ArrowUpRight size={14} className="text-[#1d4ed8]" />
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="space-y-4">
-              {faqs.map((f, i) => {
-                let faqCardClass = "";
-                let qClass = "";
-                let aClass = "";
-                let iconColor = "";
-
-                if (i % 2 === 0) {
-                  faqCardClass = "card-white border-slate-100 shadow-sm";
-                  qClass = "text-[#050e26]";
-                  aClass = "text-slate-600";
-                  iconColor = "text-[#1d4ed8]";
-                } else {
-                  faqCardClass = "card-royalblue border-0 shadow-sm";
-                  qClass = "text-white";
-                  aClass = "text-[#9db2e6]";
-                  iconColor = "text-[#e5b842]";
-                }
-
-                return (
-                  <Reveal key={i} delay={i * 0.05}>
-                    <div className={`p-6 md:p-8 rounded-[2rem] transition-all flex gap-4 items-start ${faqCardClass}`}>
-                      <HelpCircle size={20} className={`mt-1 shrink-0 ${iconColor}`} />
-                      <div>
-                        <h3 className={`text-lg font-bold tracking-tight ${qClass}`}>{f.q}</h3>
-                        <p className={`mt-3 text-sm leading-relaxed ${aClass}`}>{f.a}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>

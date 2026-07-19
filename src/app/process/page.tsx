@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { CTASection } from "@/components/site/CTASection";
 import { Reveal } from "@/components/site/Reveal";
+import { HeadingReveal } from "@/components/site/HeadingReveal";
 
 export const metadata: Metadata = {
   title: "Process",
@@ -22,19 +23,19 @@ const stages = [
 export default function ProcessPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-24 pb-16 md:pt-40">
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-ember/20 blur-[130px]" />
+      <section className="relative overflow-hidden pt-24 pb-16 md:pt-40 bg-gradient-to-b from-[#FDF2F8] to-white">
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[#EC4899]/10 blur-[130px]" />
         <div className="container-editorial relative">
           <Reveal>
-            <p className="eyebrow">The Comridge Growth Framework</p>
+            <p className="eyebrow text-[#EC4899]">The Comridge Growth Framework</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 max-w-5xl text-balance text-6xl md:text-8xl leading-[0.98]">
-              Six stages. One <em className="italic-serif text-ember-glow">outcome.</em>
-            </h1>
-          </Reveal>
+          <HeadingReveal
+            lines={["Six stages.", "One outcome."]}
+            highlightWords={["outcome."]}
+            className="mt-6 max-w-5xl text-6xl md:text-8xl leading-[0.98]"
+          />
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-8 max-w-2xl text-lg text-[#831843]/80">
               A structured engagement model that takes brands from first assessment to
               sustainable, compounding scale.
             </p>
@@ -44,7 +45,7 @@ export default function ProcessPage() {
 
       <section className="container-editorial py-20 md:py-28">
         <div className="relative">
-          <div className="pointer-events-none absolute left-8 top-0 bottom-0 hidden w-0.5 bg-gradient-to-b from-[#2563eb] via-[#e5b842] to-[#2563eb]/20 md:block opacity-40" />
+          <div className="pointer-events-none absolute left-8 top-0 bottom-0 hidden w-0.5 bg-gradient-to-b from-[#EC4899] via-[#0891B2] to-[#FBCFE8]/20 md:block opacity-40" />
           <div className="space-y-8 md:space-y-16">
             {stages.map((s, i) => {
               let cardClass = "";
@@ -55,26 +56,26 @@ export default function ProcessPage() {
               let bulletBulletClass = "";
 
               if (i % 3 === 0) {
-                cardClass = "card-white border-0 shadow-lg";
-                numClass = "bg-white text-[#1d4ed8] border-slate-200 shadow-sm";
-                titleClass = "text-[#050e26] font-bold";
-                descClass = "text-slate-600";
-                bulletClass = "text-slate-700";
-                bulletBulletClass = "bg-[#1d4ed8]";
+                cardClass = "card-white border border-[#FBCFE8] shadow-sm";
+                numClass = "bg-white text-[#EC4899] border-[#FBCFE8] shadow-sm";
+                titleClass = "text-[#831843] font-bold";
+                descClass = "text-[#831843]/80";
+                bulletClass = "text-[#831843]/90";
+                bulletBulletClass = "bg-[#EC4899]";
               } else if (i % 3 === 1) {
                 cardClass = "card-royalblue border-0";
-                numClass = "bg-[#0b1a40] text-[#e5b842] border-[#2563eb]/20 shadow-md";
+                numClass = "bg-[#831843] text-[#F472B6] border-white/20 shadow-md";
                 titleClass = "text-white font-bold";
-                descClass = "text-[#9db2e6]";
-                bulletClass = "text-[#9db2e6]";
-                bulletBulletClass = "bg-[#e5b842]";
+                descClass = "text-white/85";
+                bulletClass = "text-white/85";
+                bulletBulletClass = "bg-white";
               } else {
                 cardClass = "card-gold border-0";
-                numClass = "bg-[#f59e0b] text-[#050e26] border-white/20 shadow-md";
-                titleClass = "text-[#050e26] font-bold";
-                descClass = "text-[#0c1633]/90";
-                bulletClass = "text-[#0c1633]";
-                bulletBulletClass = "bg-[#050e26]";
+                numClass = "bg-[#0e7490] text-[#0891B2] border-white/20 shadow-md";
+                titleClass = "text-white font-bold";
+                descClass = "text-white/85";
+                bulletClass = "text-white/85";
+                bulletBulletClass = "bg-white";
               }
 
               return (

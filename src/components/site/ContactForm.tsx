@@ -31,7 +31,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="rounded-[2rem] card-royalblue border-0 p-6 md:p-10 shadow-xl relative overflow-hidden" noValidate>
-      <div className="absolute inset-0 bg-radial-gradient from-blue-500/10 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-radial-gradient from-[#0891B2]/20 via-transparent to-transparent pointer-events-none" />
       <div className="grid gap-5 md:grid-cols-2 relative z-10">
         <Field label="Name" error={errors.name?.message}>
           <input {...register("name")} className={inputClass} placeholder="Your name" />
@@ -57,11 +57,11 @@ export function ContactForm() {
         </div>
       </div>
 
-      <button type="submit" disabled={isSubmitting} className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:bg-ember-glow disabled:opacity-60 md:w-auto relative z-10 cursor-pointer">
+      <button type="submit" disabled={isSubmitting} className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0891B2] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#0e7490] hover:scale-102 disabled:opacity-60 md:w-auto relative z-10 cursor-pointer shadow-md">
         {isSubmitting ? "Sending…" : "Send message"}
         <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </button>
-      <p className="mt-4 text-xs text-white/50 relative z-10">
+      <p className="mt-4 text-xs text-white/70 relative z-10">
         By sending, you agree to be contacted about your inquiry. We don't share your info.
       </p>
     </form>
@@ -69,14 +69,14 @@ export function ContactForm() {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#050e26]/50 text-white px-4 py-3 text-sm placeholder:text-white/40 outline-none transition focus:border-[#e5b842] focus:bg-[#050e26]/80";
+  "w-full rounded-xl border border-white/20 bg-white/10 text-white px-4 py-3 text-sm placeholder:text-white/60 outline-none transition focus:border-white focus:bg-white/20";
 
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="text-[10px] font-mono tracking-[0.2em] text-[#e5b842] uppercase mb-2 block">{label}</span>
+      <span className="text-[10px] font-mono tracking-[0.2em] text-white font-bold uppercase mb-2 block">{label}</span>
       {children}
-      {error && <span className="mt-1.5 block text-xs text-rose-400 font-medium">{error}</span>}
+      {error && <span className="mt-1.5 block text-xs text-rose-300 font-semibold">{error}</span>}
     </label>
   );
 }

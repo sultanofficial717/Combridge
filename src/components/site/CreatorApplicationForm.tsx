@@ -42,36 +42,36 @@ export function CreatorApplicationForm() {
 
   return (
     <>
-      <div className="grid gap-16 md:grid-cols-[1fr_2fr] md:gap-24">
+      <div className="grid gap-16 md:grid-cols-[1fr_2fr] md:gap-24 bg-white">
         <div>
-          <p className="eyebrow">FAQs</p>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05]">Answered.</h2>
+          <p className="eyebrow text-[#EC4899]">FAQs</p>
+          <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">Answered.</h2>
         </div>
         <div>
           <Accordion type="single" collapsible className="w-full">
             {faqs.map(([q, a], i) => (
-              <AccordionItem key={q} value={`item-${i}`} className="border-border">
-                <AccordionTrigger className="text-left text-lg font-display hover:no-underline hover:text-ember-glow">
+              <AccordionItem key={q} value={`item-${i}`} className="border-[#FBCFE8]/60">
+                <AccordionTrigger className="text-left text-lg font-display font-semibold hover:no-underline text-[#831843] hover:text-[#EC4899] transition-colors">
                   {q}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+                <AccordionContent className="text-[#831843]/80 text-sm leading-relaxed">{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </div>
       </div>
 
-      <div id="apply" className="mt-24 border-t border-border pt-24 md:pt-32">
+      <div id="apply" className="mt-24 border-t border-[#FBCFE8]/40 pt-24 md:pt-32">
         <div className="mx-auto max-w-3xl">
-          <p className="eyebrow text-center">Application</p>
-          <h2 className="mt-4 text-center font-display text-5xl md:text-6xl leading-[1.05]">
+          <p className="eyebrow text-center text-[#EC4899]">Application</p>
+          <h2 className="mt-4 text-center font-display text-5xl md:text-6xl leading-[1.05] font-bold text-[#831843]">
             Join the program.
           </h2>
-          <p className="mx-auto mt-6 max-w-lg text-center text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-lg text-center text-[#831843]/80">
             Tell us about you and your work. We review every application personally.
           </p>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-12 rounded-3xl border border-border bg-background p-6 md:p-10" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-12 rounded-3xl border border-[#FBCFE8] bg-white p-6 md:p-10 shadow-sm" noValidate>
             <div className="grid gap-5 md:grid-cols-2">
               <Field label="Name" error={errors.name?.message}>
                 <input {...register("name")} className={inputClass} placeholder="Your name" />
@@ -103,7 +103,7 @@ export function CreatorApplicationForm() {
               </div>
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-medium text-primary-foreground transition hover:bg-ember-glow disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting} className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0891B2] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#0e7490] hover:scale-102 disabled:opacity-60 shadow-[0_4px_20px_rgba(8,145,178,0.2)] cursor-pointer">
               {isSubmitting ? "Sending…" : "Submit application"}
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </button>
@@ -115,14 +115,14 @@ export function CreatorApplicationForm() {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 outline-none transition focus:border-ember focus:bg-background";
+  "w-full rounded-xl border border-[#FBCFE8] bg-[#FDF2F8]/30 px-4 py-3 text-sm text-[#831843] placeholder-[#831843]/50 outline-none transition focus:border-[#EC4899] focus:bg-white";
 
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="eyebrow mb-2 block">{label}</span>
+      <span className="eyebrow mb-2 block text-[#EC4899]/70 font-semibold">{label}</span>
       {children}
-      {error && <span className="mt-1.5 block text-xs text-destructive">{error}</span>}
+      {error && <span className="mt-1.5 block text-xs text-rose-600 font-semibold">{error}</span>}
     </label>
   );
 }

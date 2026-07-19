@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { CTASection } from "@/components/site/CTASection";
 import { Reveal } from "@/components/site/Reveal";
+import { HeadingReveal } from "@/components/site/HeadingReveal";
 import { ShoppingBag, Store, Handshake, MessageCircle, Video, Megaphone, Users, LineChart, PartyPopper, Building2, Palette, Layers, Compass, Search, Rocket, TrendingUp, Headset } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -65,19 +66,19 @@ const groups = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-24 pb-16 md:pt-40">
-        <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-ember/20 blur-[130px]" />
+      <section className="relative overflow-hidden pt-24 pb-16 md:pt-40 bg-gradient-to-b from-[#FDF2F8] to-white">
+        <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-[#EC4899]/10 blur-[130px]" />
         <div className="container-editorial relative">
           <Reveal>
-            <p className="eyebrow">Services</p>
+            <p className="eyebrow text-[#EC4899]">Services</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 max-w-5xl text-balance text-6xl md:text-8xl leading-[0.98]">
-              An <em className="italic-serif text-ember-glow">integrated</em> suite of growth services.
-            </h1>
-          </Reveal>
+          <HeadingReveal
+            lines={["An integrated suite", "of growth services."]}
+            highlightWords={["integrated"]}
+            className="mt-6 max-w-5xl text-6xl md:text-8xl leading-[0.98]"
+          />
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-8 max-w-2xl text-lg text-[#831843]/80">
               From market entry to scalable, sustainable growth — every service is built to move
               a real business metric, not a vanity one.
             </p>
@@ -86,18 +87,18 @@ export default function ServicesPage() {
       </section>
 
       {groups.map((g, gi) => {
-        const isWhiteSection = gi % 2 !== 0;
-        const sectionClass = isWhiteSection 
-          ? "segment-white py-20 md:py-28 border-y border-slate-100" 
-          : "py-20 md:py-28 bg-gradient-to-b from-[#050e26] to-[#0a183d]";
+        const isWarmSection = gi % 2 !== 0;
+        const sectionClass = isWarmSection 
+          ? "py-20 md:py-28 bg-[#FDF2F8] border-y border-[#FBCFE8]/40" 
+          : "py-20 md:py-28 bg-white";
 
         return (
           <section key={g.label} className={sectionClass}>
             <div className="container-editorial">
               <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
                 <Reveal>
-                  <p className="eyebrow">0{gi + 1}</p>
-                  <h2 className="mt-4 text-balance font-display text-4xl md:text-5xl leading-[1.05] font-bold">
+                  <p className="eyebrow text-[#EC4899]/70">0{gi + 1}</p>
+                  <h2 className="mt-4 text-balance font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">
                     {g.label}
                   </h2>
                 </Reveal>
@@ -108,29 +109,29 @@ export default function ServicesPage() {
                     let titleClass = "";
                     let descClass = "";
 
-                    if (isWhiteSection) {
+                    if (isWarmSection) {
                       if (i % 2 === 0) {
-                        itemClass = "card-white border-slate-100 shadow-sm";
-                        iconClass = "bg-[#1d4ed8]/10 text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white";
-                        titleClass = "text-[#050e26] font-bold";
-                        descClass = "text-slate-600";
+                        itemClass = "card-white border-[#FBCFE8] shadow-sm";
+                        iconClass = "bg-[#EC4899]/10 text-[#EC4899] group-hover:bg-[#EC4899] group-hover:text-white";
+                        titleClass = "text-[#831843] font-bold";
+                        descClass = "text-[#831843]/80";
                       } else {
                         itemClass = "card-royalblue border-0";
-                        iconClass = "bg-[#e5b842]/15 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
+                        iconClass = "bg-white/20 text-white group-hover:bg-white group-hover:text-[#EC4899]";
                         titleClass = "text-white font-bold";
-                        descClass = "text-[#9db2e6]";
+                        descClass = "text-white/80";
                       }
                     } else {
                       if (i % 2 === 0) {
-                        itemClass = "bg-[#0c1633] border border-white/5 hover:border-[#e5b842]/30 hover:bg-[#0b1a40] text-white";
-                        iconClass = "bg-[#e5b842]/10 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
-                        titleClass = "text-white font-bold";
-                        descClass = "text-[#9db2e6]";
+                        itemClass = "bg-white border border-[#FBCFE8] hover:border-[#EC4899]/30 hover:bg-[#FDF2F8]/50 text-[#831843]";
+                        iconClass = "bg-[#0891B2]/10 text-[#0891B2] group-hover:bg-[#0891B2] group-hover:text-white";
+                        titleClass = "text-[#831843] font-bold";
+                        descClass = "text-[#831843]/85";
                       } else {
                         itemClass = "card-gold border-0";
-                        iconClass = "bg-[#050e26]/10 text-[#050e26] group-hover:bg-[#050e26] group-hover:text-white";
-                        titleClass = "text-[#050e26] font-bold";
-                        descClass = "text-[#0c1633]/90";
+                        iconClass = "bg-white/20 text-white group-hover:bg-white group-hover:text-[#0891B2]";
+                        titleClass = "text-white font-bold";
+                        descClass = "text-white/80";
                       }
                     }
 

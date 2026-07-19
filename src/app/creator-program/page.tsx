@@ -4,6 +4,7 @@ import { ArrowUpRight, Sparkles, DollarSign, Users, TrendingUp } from "lucide-re
 
 import glowImg from "@/assets/glow.jpg";
 import { Reveal } from "@/components/site/Reveal";
+import { HeadingReveal } from "@/components/site/HeadingReveal";
 import { CreatorApplicationForm } from "@/components/site/CreatorApplicationForm";
 
 export const metadata: Metadata = {
@@ -37,37 +38,37 @@ const steps = [
 export default function CreatorPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-24 pb-24 md:pt-40 md:pb-32">
-        <Image src={glowImg} alt="" fill sizes="100vw" className="pointer-events-none object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/60 to-background" />
+      <section className="relative overflow-hidden pt-24 pb-24 md:pt-40 md:pb-32 bg-gradient-to-b from-[#FDF2F8] to-white">
+        <Image src={glowImg} alt="" fill sizes="100vw" className="pointer-events-none object-cover opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/50 to-white" />
         <div className="container-editorial relative">
           <Reveal>
-            <p className="eyebrow">The Comridge Creator Program</p>
+            <p className="eyebrow text-[#EC4899]">The Comridge Creator Program</p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 max-w-5xl text-balance text-6xl md:text-8xl leading-[0.98]">
-              Get paid to make things <em className="italic-serif text-ember-glow">people love.</em>
-            </h1>
-          </Reveal>
+          <HeadingReveal
+            lines={["Get paid to make things", "people love."]}
+            highlightWords={["people", "love."]}
+            className="mt-6 max-w-5xl text-6xl md:text-8xl leading-[0.98]"
+          />
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-8 max-w-2xl text-lg text-[#831843]/80">
               Join a curated network of creators partnering with Pakistan's most exciting emerging
               brands — paid briefs, real creative freedom and long-term collaborations.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <a href="#apply" className="mt-10 inline-flex items-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-medium text-primary-foreground transition hover:bg-ember-glow">
+            <a href="#apply" className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#0891B2] text-white px-7 py-4 text-sm font-semibold transition hover:bg-[#0e7490] shadow-[0_4px_20px_rgba(8,145,178,0.2)]">
               Apply now <ArrowUpRight size={16} />
             </a>
           </Reveal>
         </div>
       </section>
 
-      <section className="container-editorial py-24 md:py-32">
+      <section className="container-editorial py-24 md:py-32 bg-white">
         <div className="grid gap-16 md:grid-cols-[1fr_2fr] md:gap-24">
           <Reveal>
-            <p className="eyebrow text-[#1d4ed8]">Benefits</p>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-white">What you get.</h2>
+            <p className="eyebrow text-[#EC4899]">Benefits</p>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">What you get.</h2>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-2">
             {benefits.map((b, i) => {
@@ -78,19 +79,19 @@ export default function CreatorPage() {
 
               if (i === 0 || i === 3) {
                 cardClass = "card-royalblue border-0";
-                iconClass = "bg-[#e5b842]/15 text-[#e5b842] group-hover:bg-[#e5b842] group-hover:text-[#050e26]";
+                iconClass = "bg-white/20 text-white group-hover:bg-white group-hover:text-[#EC4899]";
                 titleClass = "text-white font-bold";
-                descClass = "text-[#9db2e6]";
+                descClass = "text-white/80";
               } else if (i === 1) {
                 cardClass = "card-gold border-0";
-                iconClass = "bg-[#050e26]/10 text-[#050e26] group-hover:bg-[#050e26] group-hover:text-white";
-                titleClass = "text-[#050e26] font-bold";
-                descClass = "text-[#0c1633]/90";
+                iconClass = "bg-white/20 text-white group-hover:bg-white group-hover:text-[#0891B2]";
+                titleClass = "text-white font-bold";
+                descClass = "text-white/80";
               } else {
-                cardClass = "card-white border-slate-100 shadow-md";
-                iconClass = "bg-[#1d4ed8]/10 text-[#1d4ed8] group-hover:bg-[#1d4ed8] group-hover:text-white";
-                titleClass = "text-[#050e26] font-bold";
-                descClass = "text-slate-600";
+                cardClass = "card-white border-[#FBCFE8] shadow-sm";
+                iconClass = "bg-[#EC4899]/10 text-[#EC4899] group-hover:bg-[#EC4899] group-hover:text-white";
+                titleClass = "text-[#831843] font-bold";
+                descClass = "text-[#831843]/80";
               }
 
               return (
@@ -111,19 +112,19 @@ export default function CreatorPage() {
         </div>
       </section>
 
-      <section className="segment-white border-y border-slate-100 py-24 md:py-32">
+      <section className="bg-[#FDF2F8] border-y border-[#FBCFE8]/40 py-24 md:py-32">
         <div className="container-editorial grid gap-16 md:grid-cols-2 md:gap-24">
           <div>
             <Reveal>
-              <p className="eyebrow">Eligibility</p>
-              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#050e26]">Who we look for.</h2>
+              <p className="eyebrow text-[#EC4899]">Eligibility</p>
+              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">Who we look for.</h2>
             </Reveal>
             <ul className="mt-8 space-y-4">
               {eligibility.map((e, i) => (
                 <Reveal key={e} delay={i * 0.05}>
-                  <li className="flex gap-4 border-b border-slate-100 pb-4">
-                    <span className="font-mono text-sm font-bold text-[#1d4ed8]">0{i + 1}</span>
-                    <span className="text-lg text-slate-800 font-medium">{e}</span>
+                  <li className="flex gap-4 border-b border-[#FBCFE8]/40 pb-4">
+                    <span className="font-mono text-sm font-bold text-[#EC4899]">0{i + 1}</span>
+                    <span className="text-lg text-[#831843]/90 font-medium">{e}</span>
                   </li>
                 </Reveal>
               ))}
@@ -131,8 +132,8 @@ export default function CreatorPage() {
           </div>
           <div>
             <Reveal>
-              <p className="eyebrow">Collaboration process</p>
-              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#050e26]">How it works.</h2>
+              <p className="eyebrow text-[#EC4899]">Collaboration process</p>
+              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">How it works.</h2>
             </Reveal>
             <div className="mt-8 space-y-4">
               {steps.map(([n, t, d], i) => {
@@ -142,15 +143,15 @@ export default function CreatorPage() {
                 let stepDescClass = "";
 
                 if (i % 2 === 0) {
-                  stepCardClass = "card-white border-slate-200/60 shadow-sm";
-                  stepNumClass = "text-[#1d4ed8]";
-                  stepTitleClass = "text-[#050e26] font-bold";
-                  stepDescClass = "text-slate-600";
+                  stepCardClass = "card-white border-[#FBCFE8] shadow-sm";
+                  stepNumClass = "text-[#EC4899]";
+                  stepTitleClass = "text-[#831843] font-bold";
+                  stepDescClass = "text-[#831843]/80";
                 } else {
                   stepCardClass = "card-royalblue border-0 shadow-sm";
-                  stepNumClass = "text-[#e5b842]";
+                  stepNumClass = "text-white/70";
                   stepTitleClass = "text-white font-bold";
-                  stepDescClass = "text-[#9db2e6]";
+                  stepDescClass = "text-white/85";
                 }
 
                 return (
@@ -170,7 +171,7 @@ export default function CreatorPage() {
         </div>
       </section>
 
-      <section className="container-editorial py-24 md:py-32">
+      <section className="container-editorial py-24 md:py-32 bg-white" id="apply">
         <CreatorApplicationForm />
       </section>
     </>
