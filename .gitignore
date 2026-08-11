@@ -16,10 +16,13 @@ dist-ssr
 .nitro
 .next
 *.local
+tsconfig.tsbuildinfo
 
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
+# Temporary & Local files
+sap/
+data/
+parse_sap.js
+parse_sap.mjs
 
 # Editor directories and files
 .vscode/*

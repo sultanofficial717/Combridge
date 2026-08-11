@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Outfit", var(--font-sans);
+  --font-display: "Instrument Sans", "Outfit", var(--font-sans);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
@@ -34,171 +34,189 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ember: var(--ember);
-  --color-ember-glow: var(--ember-glow);
-  --color-cream: var(--cream);
-  --color-navy: var(--navy);
-  --color-gold: var(--gold);
+
+  /* SAP Specific Palette */
+  --color-sap-lime: #b7ff33;
+  --color-sap-lime-hover: #c0ff4c;
+  --color-sap-dark: #0a0a0c;
+  --color-sap-card: #141419;
+  --color-sap-card-hover: #1a1a23;
+  --color-sap-border: #252532;
 }
 
 :root {
-  --radius: 0.8rem;
+  --radius: 1rem;
 
-  /* Brand palette — Soft UI Evolution */
-  --background: #FDF2F8;
-  --foreground: #831843;
-  --cream: #FDF2F8;
-  --navy: #831843;
+  /* SAP Theme - Sleek Obsidian & Neon Lime */
+  --background: #0a0a0c;
+  --foreground: #ffffff;
 
-  /* Core colors */
-  --royalblue: #EC4899;
-  --royalblue-electric: #F472B6;
-  --royalblue-dark: #831843;
-  --royalblue-deep: #5c0628;
-  --royalblue-glow: rgba(236, 72, 153, 0.4);
-  --gold: #0891B2;
-  --gold-glow: rgba(8, 145, 178, 0.4);
-  --white: #ffffff;
+  --card: #141419;
+  --card-foreground: #ffffff;
+  --popover: #141419;
+  --popover-foreground: #ffffff;
 
-  --card: #ffffff;
-  --card-foreground: #831843;
-  --popover: #ffffff;
-  --popover-foreground: #831843;
+  --primary: #b7ff33;
+  --primary-foreground: #0a0a0c;
 
-  --primary: #EC4899;
-  --primary-foreground: #ffffff;
-
-  --secondary: #F472B6;
+  --secondary: #1a1a23;
   --secondary-foreground: #ffffff;
 
-  --muted: #F1EEF5;
-  --muted-foreground: #831843;
+  --muted: #1e1e28;
+  --muted-foreground: #94a3b8;
 
-  --accent: #0891B2;
-  --accent-foreground: #ffffff;
-
-  --ember: #EC4899;
-  --ember-glow: rgba(236, 72, 153, 0.4);
+  --accent: #b7ff33;
+  --accent-foreground: #0a0a0c;
 
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: #FBCFE8;
-  --input: #FBCFE8;
-  --ring: #EC4899;
+  --border: #252532;
+  --input: #252532;
+  --ring: #b7ff33;
 
-  --gradient-ember: linear-gradient(135deg, #831843, #EC4899);
-  --gradient-royalblue: linear-gradient(135deg, #831843, #5c0628);
-  --gradient-royal-electric: linear-gradient(135deg, #EC4899, #F472B6);
-  --gradient-gold: linear-gradient(135deg, #0891B2, #0e7490);
-  --gradient-fade: linear-gradient(180deg, transparent, #FDF2F8);
-  --shadow-glow: 0 40px 120px -20px rgba(236, 72, 153, 0.22);
-  --shadow-soft: 0 20px 60px -30px rgba(131, 24, 67, 0.3);
-}
+  --sap-lime: #b7ff33;
+  --sap-lime-glow: rgba(183, 255, 51, 0.35);
+  --sap-lime-subtle: rgba(183, 255, 51, 0.1);
+  --sap-cyan: #00d8f6;
+  --sap-purple: #a855f7;
 
-/* Custom Interactive Segment Backgrounds */
-.segment-white {
-  background-color: #ffffff;
-  color: #831843;
-}
-.segment-white h1, .segment-white h2, .segment-white h3, .segment-white h4, .segment-white .text-white {
-  color: #831843 !important;
-}
-.segment-white p, .segment-white .text-muted-foreground {
-  color: #831843 !important;
-  opacity: 0.9;
-}
-.segment-white .eyebrow {
-  color: #EC4899 !important;
-  border-color: rgba(236, 72, 153, 0.15) !important;
+  --shadow-sap: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lime-glow: 0 0 35px -5px rgba(183, 255, 51, 0.25);
 }
 
-.segment-royalblue {
-  background: linear-gradient(180deg, #5c0628 0%, #831843 50%, #5c0628 100%);
-  color: #ffffff;
+.dark {
+  color-scheme: dark;
 }
-
-/* Custom Interactive Cards: White, Royal Blue, Gold combinations */
-.card-royalblue {
-  background: linear-gradient(135deg, #831843, #5c0628);
-  border: 1px solid rgba(236, 72, 153, 0.25);
-  color: #ffffff;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(131, 24, 67, 0.15);
-}
-.card-royalblue:hover {
-  transform: translateY(-6px);
-  border-color: #0891B2;
-  box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.45);
-}
-
-.card-white {
-  background: #ffffff;
-  border: 1px solid #FBCFE8;
-  color: #831843;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.04);
-}
-.card-white:hover {
-  transform: translateY(-6px);
-  border-color: #EC4899;
-  box-shadow: 0 20px 45px -10px rgba(236, 72, 153, 0.18);
-}
-.card-white h1, .card-white h2, .card-white h3, .card-white h4, .card-white .text-white {
-  color: #831843 !important;
-}
-.card-white p, .card-white .text-muted-foreground {
-  color: #831843 !important;
-  opacity: 0.9;
-}
-.card-white .eyebrow {
-  color: #EC4899 !important;
-}
-
-.card-gold {
-  background: linear-gradient(135deg, #0891B2, #0e7490);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(8, 145, 178, 0.15);
-}
-.card-gold:hover {
-  transform: translateY(-6px);
-  border-color: #ffffff;
-  box-shadow: 0 20px 45px -10px rgba(8, 145, 178, 0.45);
-}
-.card-gold h1, .card-gold h2, .card-gold h3, .card-gold h4, .card-gold .text-white {
-  color: #ffffff !important;
-}
-.card-gold p, .card-gold .text-muted-foreground {
-  color: #e0f2fe !important;
-}
-.card-gold .eyebrow {
-  color: #ffffff !important;
-}
-
-
-.dark { color-scheme: dark; }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   ::selection {
-    background: var(--gold);
-    color: var(--primary-foreground);
+    background: var(--sap-lime);
+    color: #0a0a0c;
   }
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.03em;
   }
+}
+
+/* SAP Glassmorphic Card Utilities */
+.sap-card {
+  background: #141419;
+  border: 1px solid #252532;
+  border-radius: 1.5rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.sap-card:hover {
+  border-color: rgba(183, 255, 51, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(183, 255, 51, 0.15);
+}
+
+.sap-card-featured {
+  background: linear-gradient(135deg, #181822 0%, #111117 100%);
+  border: 1px solid rgba(183, 255, 51, 0.3);
+  border-radius: 1.75rem;
+  position: relative;
+}
+.sap-card-featured::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b7ff33, transparent);
+  opacity: 0.8;
+}
+
+/* SAP Neon Lime Pill Badges */
+.sap-badge {
+  display: inline-flex;
+  items-center: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(183, 255, 51, 0.1);
+  border: 1px solid rgba(183, 255, 51, 0.25);
+  color: #b7ff33;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* SAP Primary Button */
+.sap-btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  background: #b7ff33;
+  color: #0a0a0c;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 25px rgba(183, 255, 51, 0.25);
+  cursor: pointer;
+}
+.sap-btn-lime:hover {
+  background: #c0ff4c;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 35px rgba(183, 255, 51, 0.45);
+}
+
+/* SAP Secondary Button */
+.sap-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  background: #141419;
+  border: 1px solid #252532;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.sap-btn-dark:hover {
+  border-color: #b7ff33;
+  color: #b7ff33;
+  transform: translateY(-2px);
+  background: #1a1a23;
+}
+
+/* SAP Gradient Heading Highlight */
+.sap-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #b7ff33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sap-lime-text {
+  color: #b7ff33;
 }
 
 @utility container-editorial {
@@ -213,33 +231,18 @@
   text-wrap: balance;
 }
 
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-
-@utility grain {
-  position: relative;
-}
-@utility grain-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-@keyframes ember-pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Page Transition Preloader Styles */
@@ -282,7 +285,7 @@ body:not(.preloader-complete) .loading-container {
 .loading-container .rounded-div-wrap.bottom .rounded-div,
 .loading-container .rounded-div-wrap.top .rounded-div,
 .loading-screen {
-  background: #831843;
+  background: #0a0a0c;
 }
 .rounded-div-wrap {
   width: 100%;
@@ -294,7 +297,7 @@ body:not(.preloader-complete) .loading-container {
 .rounded-div {
   content: "";
   z-index: 1;
-  background: #831843;
+  background: #0a0a0c;
   border-radius: 50%;
   width: 154%;
   height: 750%;
@@ -324,7 +327,7 @@ body:not(.preloader-complete) .loading-container {
 }
 .loading-container .loading-words div.active,
 .loading-container .loading-words div.home-active {
-  color: #fff;
+  color: #b7ff33;
   white-space: nowrap;
   will-change: opacity;
   text-transform: capitalize;
@@ -335,7 +338,7 @@ body:not(.preloader-complete) .loading-container {
   margin: 0;
   padding: 0 .4em;
   font-size: clamp(2.24em, 5vw, 4.46em);
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.2;
   display: none;
   position: absolute;
@@ -346,7 +349,7 @@ body:not(.preloader-complete) .loading-container {
 }
 .loading-container .dot {
   vertical-align: middle;
-  background: #0891B2;
+  background: #b7ff33;
   border-radius: 50%;
   flex-shrink: 0;
   width: calc(clamp(16px, 1.2vw, 20px) / 1.64);
@@ -358,47 +361,4 @@ body:not(.preloader-complete) .loading-container {
 }
 .loading-container .loading-words div.active {
   display: block;
-}
-.content-visible {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.4s ease;
-}
-.content-hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Button slide transition */
-.button-slide {
-  justify-content: center;
-  align-items: center;
-  display: inline-flex;
-  overflow: hidden;
-  position: relative;
-}
-.button-slide .button-text-wrapper {
-  display: block;
-  position: relative;
-  overflow: hidden;
-}
-.button-slide .button-text {
-  white-space: nowrap;
-  transition: transform .6s cubic-bezier(.4, 0, .2, 1);
-  display: block;
-  transform: translateY(0);
-}
-.button-slide .button-text-hover {
-  transition: transform .6s cubic-bezier(.4, 0, .2, 1);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  transform: translateY(200%);
-}
-.button-slide:hover .button-text {
-  transform: translateY(-110%);
-}
-.button-slide:hover .button-text-hover {
-  transform: translateY(0);
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Instagram, Facebook, Linkedin, Music2, ArrowUpRight } from "lucide-react";
@@ -5,82 +7,91 @@ import tcLogo from "@/tc logo.jpeg";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#FBCFE8] bg-[#FDF2F8]">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[#EC4899]/5 blur-[120px]" />
-      <div className="container-editorial relative py-24">
-        <div className="grid gap-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+    <footer className="relative overflow-hidden border-t border-[#252532] bg-[#0a0a0c] text-white">
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[#b7ff33]/5 blur-[140px]" />
+      
+      <div className="container-editorial relative z-10 py-20">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          {/* Brand Info */}
+          <div className="space-y-6">
             <div className="flex items-center gap-2.5">
-              <div className="relative h-8 w-8 rounded-full overflow-hidden border border-[#FBCFE8] flex items-center justify-center bg-[#F1EEF5]">
-                <Image
-                  src={tcLogo}
-                  alt="Comridge Logo"
-                  fill
-                  sizes="32px"
-                  className="object-cover"
-                />
+              <div className="relative h-8 w-8 rounded-full overflow-hidden border border-[#b7ff33]/40 flex items-center justify-center bg-[#141419]">
+                <Image src={tcLogo} alt="Comridge Logo" fill sizes="32px" className="object-cover" />
               </div>
-              <span className="font-display text-2xl font-bold text-[#831843]">Comridge</span>
+              <span className="font-display text-2xl font-bold text-white">
+                Comridge <span className="text-[#b7ff33] text-xs font-mono">SAP</span>
+              </span>
             </div>
-            <p className="mt-6 max-w-sm text-[#831843]/70 text-sm">
-              Building brands. Driving sales. Creating growth — from visibility to revenue.
+            <p className="max-w-sm text-slate-400 text-sm leading-relaxed">
+              Building digital commerce brands. Driving sales. Creating compounding growth — from visibility to revenue.
             </p>
-            <div className="mt-6 flex gap-2">
+            <div className="flex gap-2.5 pt-2">
               {[
-                { Icon: Instagram, label: "Instagram", href: "#" },
-                { Icon: Facebook, label: "Facebook", href: "#" },
-                { Icon: Music2, label: "TikTok", href: "#" },
-                { Icon: Linkedin, label: "LinkedIn", href: "#" },
+                { Icon: Instagram, label: "Instagram", href: "https://instagram.com/comridge" },
+                { Icon: Facebook, label: "Facebook", href: "https://facebook.com/comridge" },
+                { Icon: Music2, label: "TikTok", href: "https://tiktok.com/@comridge" },
+                { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/company/comridge" },
               ].map((s, i) => (
                 <a
                   key={i}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`Follow Comridge on ${s.label}`}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#FBCFE8] hover:bg-[#EC4899] hover:text-white hover:border-transparent transition-colors text-[#831843]"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-[#252532] bg-[#141419] hover:bg-[#b7ff33] hover:text-[#0a0a0c] hover:border-[#b7ff33] transition-all text-slate-300"
                 >
-                  <s.Icon size={16} />
+                  <s.Icon size={15} />
                 </a>
               ))}
             </div>
           </div>
 
+          {/* Quick Links */}
           <div>
-            <p className="eyebrow mb-4 text-[#831843]/50 font-bold uppercase tracking-wider text-xs">Company</p>
-            <ul className="space-y-3 text-sm text-[#831843]/80">
-              <li><Link href="/about" className="hover:text-[#EC4899] transition-colors">About</Link></li>
-              <li><Link href="/services" className="hover:text-[#EC4899] transition-colors">Services</Link></li>
-              <li><Link href="/process" className="hover:text-[#EC4899] transition-colors">Process</Link></li>
-              <li><Link href="/creator-program" className="hover:text-[#EC4899] transition-colors">Creator program</Link></li>
-              <li><Link href="/faq" className="hover:text-[#EC4899] transition-colors">FAQ</Link></li>
+            <p className="font-mono text-xs text-[#b7ff33] font-semibold uppercase tracking-wider mb-4">Navigation</p>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li><Link href="/about" className="hover:text-[#b7ff33] transition-colors">About Us</Link></li>
+              <li><Link href="/services" className="hover:text-[#b7ff33] transition-colors">Capabilities</Link></li>
+              <li><Link href="/process" className="hover:text-[#b7ff33] transition-colors">Process</Link></li>
+              <li><Link href="/creator-program" className="hover:text-[#b7ff33] transition-colors">Creator Program</Link></li>
+              <li><Link href="/faq" className="hover:text-[#b7ff33] transition-colors">FAQ</Link></li>
             </ul>
           </div>
 
+          {/* Contact Details */}
           <div>
-            <p className="eyebrow mb-4 text-[#831843]/50 font-bold uppercase tracking-wider text-xs">Contact</p>
-            <ul className="space-y-3 text-sm text-[#831843]/70">
+            <p className="font-mono text-xs text-[#b7ff33] font-semibold uppercase tracking-wider mb-4">Direct Contact</p>
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>Islamabad, Pakistan</li>
-              <li><a href="mailto:info@thecomridge.com" className="hover:text-[#EC4899] transition-colors">info@thecomridge.com</a></li>
-              <li><a href="tel:+923312125602" className="hover:text-[#EC4899] transition-colors">+92 331 2125602</a></li>
-              <li><a href="tel:+923008905720" className="hover:text-[#EC4899] transition-colors">+92 300 8905720</a></li>
+              <li><a href="mailto:info@thecomridge.com" className="hover:text-[#b7ff33] transition-colors">info@thecomridge.com</a></li>
+              <li><a href="tel:+923312125602" className="hover:text-[#b7ff33] transition-colors">+92 331 2125602</a></li>
+              <li><a href="tel:+923008905720" className="hover:text-[#b7ff33] transition-colors">+92 300 8905720</a></li>
             </ul>
           </div>
 
-          <div className="flex flex-col items-start md:items-end">
+          {/* System Status & CTA */}
+          <div className="flex flex-col items-start md:items-end justify-between space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#141419] border border-[#252532] text-xs font-mono text-slate-300">
+              <span className="h-2 w-2 rounded-full bg-[#b7ff33] animate-pulse" />
+              All Systems Operational
+            </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#0891B2] text-white font-semibold text-sm px-6 py-3 hover:bg-[#0e7490] transition shadow-[0_4px_20px_rgba(8,145,178,0.2)]"
+              className="sap-btn-lime text-xs px-6 py-3 font-bold flex items-center gap-1.5"
             >
-              Start a project
-              <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col-reverse gap-4 border-t border-[#FBCFE8] pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-[#831843]/50">
-            © {new Date().getFullYear()} The Comridge Private Limited. All rights reserved.
+        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-[#252532] pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs text-slate-500">
+            © {new Date().getFullYear()} The Comridge Private Limited. Powered by SAP Template System.
           </p>
-          <p className="eyebrow text-[#831843]/50 text-xs font-semibold tracking-wide uppercase">From visibility to revenue</p>
+          <p className="font-mono text-xs text-slate-400 font-semibold tracking-wider uppercase">
+            From Visibility to Revenue
+          </p>
         </div>
       </div>
     </footer>

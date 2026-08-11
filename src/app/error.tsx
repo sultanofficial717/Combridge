@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   useEffect(() => {
@@ -9,22 +10,22 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
   }, [error]);
 
   return (
-    <div className="flex min-h-[70svh] items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <p className="eyebrow">Something broke</p>
-        <h1 className="mt-4 font-display text-4xl">This page didn't load.</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Try refreshing, or head back home.
+    <div className="flex min-h-[80vh] items-center justify-center bg-[#0a0a0c] text-white px-4">
+      <div className="max-w-md text-center space-y-4">
+        <span className="sap-badge">System Error</span>
+        <h1 className="font-display text-4xl font-bold tracking-tight">This page didn't load.</h1>
+        <p className="text-slate-400 text-sm leading-relaxed">
+          Try refreshing the page, or navigate back to the home page.
         </p>
-        <div className="mt-8 flex justify-center gap-3">
+        <div className="pt-4 flex justify-center gap-3">
           <button
             onClick={reset}
-            className="rounded-full bg-ember px-5 py-2.5 text-sm text-primary-foreground"
+            className="sap-btn-lime text-xs px-6 py-3 font-bold"
           >
-            Try again
+            Try Again
           </button>
-          <Link href="/" className="rounded-full border border-border px-5 py-2.5 text-sm">
-            Go home
+          <Link href="/" className="sap-btn-dark text-xs px-6 py-3 font-semibold">
+            Go Home
           </Link>
         </div>
       </div>

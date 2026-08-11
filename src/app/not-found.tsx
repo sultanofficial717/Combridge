@@ -1,20 +1,24 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70svh] items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <p className="eyebrow">Error 404</p>
-        <h1 className="mt-4 font-display text-7xl">Not found.</h1>
-        <p className="mt-4 text-muted-foreground">
-          The page you're looking for has drifted off the map.
+    <div className="flex min-h-[80vh] items-center justify-center bg-[#0a0a0c] text-white px-4">
+      <div className="max-w-md text-center space-y-4">
+        <span className="sap-badge">404 Error</span>
+        <h1 className="font-display text-7xl font-bold tracking-tight">Page Not Found</h1>
+        <p className="text-slate-400 text-sm leading-relaxed">
+          The page you are looking for does not exist or has been moved.
         </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex rounded-full bg-ember px-6 py-3 text-sm font-medium text-primary-foreground"
-        >
-          Back home →
-        </Link>
+        <div className="pt-4">
+          <Link
+            href="/"
+            className="sap-btn-lime inline-flex items-center gap-2 text-sm px-6 py-3 font-bold"
+          >
+            <span>Back to Home</span>
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
       </div>
     </div>
   );

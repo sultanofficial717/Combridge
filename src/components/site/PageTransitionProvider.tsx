@@ -89,84 +89,13 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
 
   // Initial Boot Preloader
   useEffect(() => {
-    const preloaderShown = sessionStorage.getItem("sitePreloaderShown");
-    const isHome = pathname === "/";
-
-    if (preloaderShown === "true") {
-      preloaderShownRef.current = true;
-      if (screenRef.current) gsap.set(screenRef.current, { yPercent: -114 });
-      if (containerRef.current) gsap.set(containerRef.current, { visibility: "hidden", zIndex: -1 });
-      document.body.classList.add("preloader-complete");
-      setContentVisible(true);
-      return;
-    }
-
-    // Run custom preloader cycling words
-    if (!screenRef.current || !wordsRef.current) return;
-
-    const tl = gsap.timeline();
-    
-    tl.set(screenRef.current, { yPercent: 0 });
-    tl.set("main .once-in", { y: window.innerWidth > 540 ? "50vh" : "10vh" });
-    tl.set(wordsRef.current, { opacity: 0, y: -54 });
-    tl.set(wordsRef.current.querySelectorAll(".active"), { display: "none" });
-    tl.set(wordsRef.current.querySelectorAll(".home-active"), { display: "block", opacity: 0 });
-    tl.set(wordsRef.current.querySelector(".home-active-first"), { opacity: 1 });
-    
-    if (bottomCurveRef.current) {
-      tl.set(bottomCurveRef.current, { scaleY: window.innerWidth > 540 ? 1 : 0.5 });
-    }
-
-    gsap.set("html", { cursor: "wait" });
-
-    // Fade in words wrapper
-    tl.to(wordsRef.current, { duration: 0.8, opacity: 1, y: -50, ease: "power4.out", delay: 0.6 });
-
-    // Stagger word sequence
-    const wordElements = wordsRef.current.querySelectorAll(".home-active:not(.home-active-last)");
-    tl.to(wordElements, {
-      duration: 0.01,
-      opacity: 1,
-      stagger: 0.16,
-      ease: "none",
-      onStart: () => {
-        gsap.to(wordElements, { duration: 0.01, opacity: 0, stagger: 0.16, ease: "none", delay: 0.16 });
-      }
-    }, "=-.4");
-
-    const lastWord = wordsRef.current.querySelector(".home-active-last");
-    tl.to(lastWord, { duration: 0.01, opacity: 1, delay: 0.16 });
-
-    // Slide up screen
-    tl.to(screenRef.current, { duration: 0.8, yPercent: -114, ease: "power4.easeInOut", delay: 0.2 });
-    
-    if (bottomCurveRef.current) {
-      tl.to(bottomCurveRef.current, { duration: 1, scaleY: 0, ease: "power4.easeInOut" }, "=-.8");
-    }
-
-    tl.to(wordsRef.current, { duration: 0.4, opacity: 0, ease: "linear" }, "=-.8");
-
-    tl.set(screenRef.current, { yPercent: -114 });
-    if (bottomCurveRef.current) {
-      tl.set(bottomCurveRef.current, { scaleY: 0 });
-    }
-
-    // Animate once-in elements on the page
-    tl.to("main .once-in", { duration: 1.4, y: "0vh", stagger: 0.06, ease: "expo.out", clearProps: "all" }, "=-.8");
-    tl.set("html", { cursor: "auto" }, "=-1.2");
-
-    tl.call(() => {
-      sessionStorage.setItem("sitePreloaderShown", "true");
-      preloaderShownRef.current = true;
-      document.body.classList.add("preloader-complete");
-      if (containerRef.current) {
-        gsap.set(containerRef.current, { visibility: "hidden", zIndex: -1 });
-      }
-      lenisRef.current?.start();
-    });
-
+    preloaderShownRef.current = true;
+    if (screenRef.current) gsap.set(screenRef.current, { yPercent: -114 });
+    if (containerRef.current) gsap.set(containerRef.current, { visibility: "hidden", zIndex: -1 });
+    document.body.classList.add("preloader-complete");
     setContentVisible(true);
-  }, [pathname]);
+    sessionStorage.setItem("sitePreloaderShown", "true");
+  }, []);
 
   // Intercept click transitions
   const triggerTransition = (href: string) => {

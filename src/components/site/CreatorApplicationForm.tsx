@@ -1,18 +1,18 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { FormSuccessModal } from "@/components/site/FormSuccessModal";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useState } from "react";
 
 const creatorSchema = z.object({
   name: z.string().trim().min(2, "Enter your name").max(100),
@@ -42,15 +42,15 @@ type AmbassadorFormValues = z.infer<typeof ambassadorSchema>;
 const faqs = [
   [
     "Is there a minimum follower count?",
-    "No hard minimum. Strong engagement, niche clarity and content quality matter more.",
+    "No hard minimum. Strong engagement, niche clarity and content quality matter more than vanity numbers.",
   ],
   [
     "How and when are creators paid?",
-    "Payment is per brief on delivery approval. Bank transfer for domestic, Wise or PayPal for international.",
+    "Payment is per brief on delivery approval. Bank transfer for domestic, Wise or PayPal for international creators.",
   ],
   [
     "Do I need to be exclusive?",
-    "No. You keep working with anyone you like. We only ask for exclusivity on specific paid campaigns.",
+    "No. You keep working with anyone you like. We only ask for exclusivity on specific brand campaigns.",
   ],
   [
     "Which cities do you work with?",
@@ -64,6 +64,8 @@ const faqs = [
 
 export function CreatorApplicationForm() {
   const [mode, setMode] = useState<"creator" | "ambassador">("creator");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   const creatorForm = useForm<CreatorFormValues>({
     resolver: zodResolver(creatorSchema),
@@ -93,335 +95,236 @@ export function CreatorApplicationForm() {
     },
   });
 
-  const onSubmit = async () => {
-    if (mode === "creator") {
-      const { handleSubmit } = creatorForm;
-      await handleSubmit(async (values) => {
-        await new Promise((r) => setTimeout(r, 800));
-        console.log("creator application", values);
-        toast.success(
-          "Application received. Look out for us in your inbox within 5 business days.",
-        );
+  const onCreatorSubmit = async (values: CreatorFormValues) => {
+    try {
+      const res = await fetch("/api/submit-form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ formType: "creator", data: { ...values, type: "Creator" } }),
+      });
+
+      if (res.ok) {
+        toast.success("Creator application received!");
+        setIsSubmitted(true);
+        setShowModal(true);
         creatorForm.reset();
-      })();
-    } else {
-      const { handleSubmit } = ambassadorForm;
-      await handleSubmit(async (values) => {
-        await new Promise((r) => setTimeout(r, 800));
-        console.log("ambassador application", values);
-        toast.success(
-          "Application received. Look out for us in your inbox within 5 business days.",
-        );
+      } else {
+        toast.error("Failed to store application. Please try again.");
+      }
+    } catch (err) {
+      toast.error("Network error. Please try again.");
+    }
+  };
+
+  const onAmbassadorSubmit = async (values: AmbassadorFormValues) => {
+    try {
+      const res = await fetch("/api/submit-form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ formType: "creator", data: { ...values, type: "Campus Ambassador" } }),
+      });
+
+      if (res.ok) {
+        toast.success("Ambassador application received!");
+        setIsSubmitted(true);
+        setShowModal(true);
         ambassadorForm.reset();
-      })();
+      } else {
+        toast.error("Failed to store application. Please try again.");
+      }
+    } catch (err) {
+      toast.error("Network error. Please try again.");
     }
   };
-
-  const toggleHandler = (m: "creator" | "ambassador") => {
-    setMode(m);
-    // Reset the form for the new mode
-    if (m === "creator") {
-      creatorForm.reset({
-        name: "",
-        email: "",
-        phone: "",
-        niche: "",
-        followers: "",
-        socials: "",
-        portfolio: "",
-        pitch: "",
-      });
-    } else {
-      ambassadorForm.reset({
-        name: "",
-        email: "",
-        phone: "",
-        university: "",
-        program: "",
-        year: "",
-        socials: "",
-        pitch: "",
-      });
-    }
-  };
-
-  const inputClass =
-    "w-full rounded-xl border border-[#FBCFE8] bg-[#FDF2F8]/30 px-4 py-3 text-sm text-[#831843] placeholder-[#831843]/50 outline-none transition focus:border-[#EC4899] focus:bg-white";
-
-  function Field({
-    label,
-    error,
-    children,
-  }: {
-    label: string;
-    error?: string;
-    children: ReactNode;
-  }) {
-    return (
-      <label className="block">
-        <span className="eyebrow mb-2 block text-[#EC4899]/70 font-semibold">{label}</span>
-        {children}
-        {error && <span className="mt-1.5 block text-xs text-rose-600 font-semibold">{error}</span>}
-      </label>
-    );
-  }
-
-  // Compute the thumb class for the slider
-  const thumbClass = `flex-shrink-0 h-5 w-5 rounded-full bg-white shadow transition-all duration-200 ${mode === "ambassador" ? "translate-x-5" : "translate-x-0"}`;
 
   return (
     <>
-      <div className="grid gap-16 md:grid-cols-[1fr_2fr] md:gap-24 bg-white">
-        <div>
-          <p className="eyebrow text-[#EC4899]">FAQs</p>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05] font-bold text-[#831843]">
-            Answered.
-          </h2>
-        </div>
-        <div>
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map(([q, a], i) => (
-              <AccordionItem key={q} value={`item-${i}`} className="border-[#FBCFE8]/60">
-                <AccordionTrigger className="text-left text-lg font-display font-semibold hover:no-underline text-[#831843] hover:text-[#EC4899] transition-colors">
-                  {q}
-                </AccordionTrigger>
-                <AccordionContent className="text-[#831843]/80 text-sm leading-relaxed">
-                  {a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </div>
+      <FormSuccessModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        title="Application Received!"
+        message="Thank you for applying to the Comridge Creator Program. Our network team will review your application and contact you shortly."
+      />
 
-      <div id="apply" className="mt-24 border-t border-[#FBCFE8]/40 pt-24 md:pt-32">
-        <div className="mx-auto max-w-3xl">
-          <p className="eyebrow text-center text-[#EC4899]">Application</p>
-          <h2 className="mt-4 text-center font-display text-5xl md:text-6xl leading-[1.05] font-bold text-[#831843]">
-            Join the {mode === "creator" ? "Creator" : "University Ambassador"} Program.
-          </h2>
-          <p className="mx-auto mt-6 max-w-lg text-center text-[#831843]/80">
-            Tell us about you and your work. We review every application personally.
-          </p>
+      <div className="bg-[#0a0a0c] text-white py-12">
+        <div className="grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16 items-start">
+          {/* Left Side FAQs */}
+          <div>
+            <span className="sap-badge inline-flex items-center gap-1.5 mb-4">
+              <HelpCircle className="w-3.5 h-3.5 text-[#b7ff33]" />
+              Frequently Asked Questions
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Got questions? <br />
+              <span className="sap-gradient-text">We've got answers.</span>
+            </h2>
 
-          {/* Toggle between Creator and Ambassador */}
-          <div className="mb-6 flex items-center gap-4">
-            <span className="text-[#831843]/80 font-medium">I want to apply as a:</span>
-            <div className="relative h-6 w-11">
-              <input
-                type="checkbox"
-                checked={mode === "ambassador"}
-                onChange={(e) => toggleHandler(e.target.checked ? "ambassador" : "creator")}
-                className="peer absolute inset-0 h-px w-px opacity-0"
-              />
-              <div className="flex h-6 w-11 items-center rounded-full bg-[#FDF2F8]/30 transition-all duration-200">
-                {/* Slider thumb */}
-                <div className={thumbClass} />
-              </div>
-              {/* Labels */}
-              <div className="absolute inset-0 flex px-2 pointer-events-none">
-                <span className="ml-auto mr-0.5 text-xs text-[#831843]/60">Creator</span>
-                <span className="mr-auto ml-0.5 text-xs text-[#831843]/60">Ambassador</span>
-              </div>
-            </div>
+            <Accordion type="single" collapsible className="space-y-4">
+              {faqs.map(([q, a], i) => (
+                <AccordionItem key={i} value={`faq-${i}`} className="sap-card border border-[#252532] px-6 py-2">
+                  <AccordionTrigger className="text-left font-display font-bold text-white hover:text-[#b7ff33] text-lg">
+                    {q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-slate-300 text-sm leading-relaxed pt-2">
+                    {a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
 
-          <form
-            onSubmit={() => onSubmit()}
-            className="mt-12 rounded-3xl border border-[#FBCFE8] bg-white p-6 md:p-10 shadow-sm"
-            noValidate
-          >
-            <div className="grid gap-5 md:grid-cols-2">
-              {mode === "creator" ? (
-                <>
-                  <Field label="Name" error={creatorForm.formState.errors.name?.message}>
-                    <input
-                      {...creatorForm.register("name")}
-                      className={inputClass}
-                      placeholder="Your name"
-                    />
-                  </Field>
-                  <Field label="Email" error={creatorForm.formState.errors.email?.message}>
-                    <input
-                      {...creatorForm.register("email")}
-                      type="email"
-                      className={inputClass}
-                      placeholder="you@creator.com"
-                    />
-                  </Field>
-                  <Field
-                    label="Phone (optional)"
-                    error={creatorForm.formState.errors.phone?.message}
-                  >
-                    <input
-                      {...creatorForm.register("phone")}
-                      className={inputClass}
-                      placeholder="+92 300 0000000"
-                    />
-                  </Field>
-                  <Field label="Primary niche" error={creatorForm.formState.errors.niche?.message}>
-                    <input
-                      {...creatorForm.register("niche")}
-                      className={inputClass}
-                      placeholder="Fashion, lifestyle, tech…"
-                    />
-                  </Field>
-                  <Field
-                    label="Approx. total followers"
-                    error={creatorForm.formState.errors.followers?.message}
-                  >
-                    <input
-                      {...creatorForm.register("followers")}
-                      className={inputClass}
-                      placeholder="e.g. 45k"
-                    />
-                  </Field>
-                  <Field
-                    label="Portfolio / reel (optional)"
-                    error={creatorForm.formState.errors.portfolio?.message}
-                  >
-                    <input
-                      {...creatorForm.register("portfolio")}
-                      className={inputClass}
-                      placeholder="Drive, Behance or YouTube link"
-                    />
-                  </Field>
-                  <div className="md:col-span-2">
-                    <Field
-                      label="Social profile URLs"
-                      error={creatorForm.formState.errors.socials?.message}
-                    >
-                      <input
-                        {...creatorForm.register("socials")}
-                        className={inputClass}
-                        placeholder="Instagram, TikTok, YouTube — comma separated"
-                      />
-                    </Field>
-                  </div>
-                  <div className="md:col-span-2">
-                    <Field
-                      label="Tell us about your work"
-                      error={creatorForm.formState.errors.pitch?.message}
-                    >
-                      <textarea
-                        {...creatorForm.register("pitch")}
-                        rows={5}
-                        className={inputClass}
-                        placeholder="What do you make? What brands would you love to work with?"
-                      />
-                    </Field>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <Field label="Name" error={ambassadorForm.formState.errors.name?.message}>
-                    <input
-                      {...ambassadorForm.register("name")}
-                      className={inputClass}
-                      placeholder="Your name"
-                    />
-                  </Field>
-                  <Field label="Email" error={ambassadorForm.formState.errors.email?.message}>
-                    <input
-                      {...ambassadorForm.register("email")}
-                      type="email"
-                      className={inputClass}
-                      placeholder="you@university.edu"
-                    />
-                  </Field>
-                  <Field
-                    label="Phone (optional)"
-                    error={ambassadorForm.formState.errors.phone?.message}
-                  >
-                    <input
-                      {...ambassadorForm.register("phone")}
-                      className={inputClass}
-                      placeholder="+92 300 0000000"
-                    />
-                  </Field>
-                  <Field
-                    label="University"
-                    error={ambassadorForm.formState.errors.university?.message}
-                  >
-                    <input
-                      {...ambassadorForm.register("university")}
-                      className={inputClass}
-                      placeholder="University name"
-                    />
-                  </Field>
-                  <Field
-                    label="Academic program"
-                    error={ambassadorForm.formState.errors.program?.message}
-                  >
-                    <input
-                      {...ambassadorForm.register("program")}
-                      className={inputClass}
-                      placeholder="e.g. Computer Science, Business"
-                    />
-                  </Field>
-                  <Field
-                    label="Year of study"
-                    error={ambassadorForm.formState.errors.year?.message}
-                  >
-                    <input
-                      {...ambassadorForm.register("year")}
-                      className={inputClass}
-                      placeholder="e.g. 2nd year, Final year"
-                    />
-                  </Field>
-                  <div className="md:col-span-2">
-                    <Field
-                      label="Social profile URLs"
-                      error={ambassadorForm.formState.errors.socials?.message}
-                    >
-                      <input
-                        {...ambassadorForm.register("socials")}
-                        className={inputClass}
-                        placeholder="Instagram, TikTok, YouTube — comma separated"
-                      />
-                    </Field>
-                  </div>
-                  <div className="md:col-span-2">
-                    <Field
-                      label="Tell us why you want to be an ambassador"
-                      error={ambassadorForm.formState.errors.pitch?.message}
-                    >
-                      <textarea
-                        {...ambassadorForm.register("pitch")}
-                        rows={5}
-                        className={inputClass}
-                        placeholder="Why do you want to represent The Comridge on campus?"
-                      />
-                    </Field>
-                  </div>
-                </>
-              )}
+          {/* Right Side Form */}
+          <div>
+            <div className="flex gap-2 p-1.5 rounded-full bg-[#141419] border border-[#252532] mb-6">
+              <button
+                type="button"
+                onClick={() => setMode("creator")}
+                className={`flex-1 py-3 px-4 rounded-full text-xs font-bold font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                  mode === "creator"
+                    ? "bg-[#b7ff33] text-[#0a0a0c] shadow-[0_0_20px_rgba(183,255,51,0.3)]"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Creator Application
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("ambassador")}
+                className={`flex-1 py-3 px-4 rounded-full text-xs font-bold font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                  mode === "ambassador"
+                    ? "bg-[#b7ff33] text-[#0a0a0c] shadow-[0_0_20px_rgba(183,255,51,0.3)]"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Campus Ambassador
+              </button>
             </div>
 
-            <button
-              type="submit"
-              disabled={
-                mode === "creator"
-                  ? creatorForm.formState.isSubmitting
-                  : ambassadorForm.formState.isSubmitting
-              }
-              className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0891B2] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#0e7490] hover:scale-102 disabled:opacity-60 shadow-[0_4px_20px_rgba(8,145,178,0.2)] cursor-pointer"
-            >
-              {mode === "creator"
-                ? creatorForm.formState.isSubmitting
-                  ? "Sending…"
-                  : "Submit application"
-                : ambassadorForm.formState.isSubmitting
-                  ? "Sending…"
-                  : "Submit application"}
-              <ArrowUpRight
-                size={16}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </button>
-          </form>
+            {isSubmitted ? (
+              <div className="sap-card border border-[#b7ff33]/40 p-8 md:p-12 text-center space-y-6 shadow-2xl relative overflow-hidden">
+                <div className="grid h-16 w-16 place-items-center rounded-full bg-[#b7ff33]/20 text-[#b7ff33] border border-[#b7ff33]/40 mx-auto shadow-[0_0_25px_rgba(183,255,51,0.3)]">
+                  <CheckCircle2 size={32} />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-3xl font-bold text-white font-display">Application Submitted!</h3>
+                  <p className="text-sm md:text-base text-slate-300 max-w-md mx-auto leading-relaxed">
+                    Thank you for applying to the Comridge Creator Program. Our network team has received your application and will contact you shortly.
+                  </p>
+                </div>
+                <div className="pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setIsSubmitted(false)}
+                    className="sap-btn-dark text-xs px-6 py-3 font-semibold cursor-pointer"
+                  >
+                    Submit Another Application
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={
+                  mode === "creator"
+                    ? creatorForm.handleSubmit(onCreatorSubmit)
+                    : ambassadorForm.handleSubmit(onAmbassadorSubmit)
+                }
+                className="sap-card border border-[#252532] p-6 md:p-10 shadow-2xl relative"
+                noValidate
+              >
+                <div className="grid gap-5 md:grid-cols-2">
+                  {mode === "creator" ? (
+                    <>
+                      <Field id="cr-name" label="Name" error={creatorForm.formState.errors.name?.message}>
+                        <input id="cr-name" {...creatorForm.register("name")} className={inputClass} placeholder="Your name" />
+                      </Field>
+                      <Field id="cr-email" label="Email" error={creatorForm.formState.errors.email?.message}>
+                        <input id="cr-email" {...creatorForm.register("email")} type="email" className={inputClass} placeholder="you@domain.com" />
+                      </Field>
+                      <Field id="cr-phone" label="Phone (optional)" error={creatorForm.formState.errors.phone?.message}>
+                        <input id="cr-phone" {...creatorForm.register("phone")} className={inputClass} placeholder="+92 300 0000000" />
+                      </Field>
+                      <Field id="cr-niche" label="Niche" error={creatorForm.formState.errors.niche?.message}>
+                        <input id="cr-niche" {...creatorForm.register("niche")} className={inputClass} placeholder="e.g. Fashion, Lifestyle, Tech" />
+                      </Field>
+                      <Field id="cr-followers" label="Follower Count" error={creatorForm.formState.errors.followers?.message}>
+                        <input id="cr-followers" {...creatorForm.register("followers")} className={inputClass} placeholder="e.g. 15k on Instagram" />
+                      </Field>
+                      <Field id="cr-portfolio" label="Portfolio Link (optional)" error={creatorForm.formState.errors.portfolio?.message}>
+                        <input id="cr-portfolio" {...creatorForm.register("portfolio")} className={inputClass} placeholder="Media kit or Drive link" />
+                      </Field>
+                      <div className="md:col-span-2">
+                        <Field id="cr-socials" label="Social Profile URLs" error={creatorForm.formState.errors.socials?.message}>
+                          <input id="cr-socials" {...creatorForm.register("socials")} className={inputClass} placeholder="Instagram, TikTok, YouTube — comma separated" />
+                        </Field>
+                      </div>
+                      <div className="md:col-span-2">
+                        <Field id="cr-pitch" label="Tell us about your work" error={creatorForm.formState.errors.pitch?.message}>
+                          <textarea id="cr-pitch" {...creatorForm.register("pitch")} rows={5} className={inputClass} placeholder="What content do you make? What brands would you love to work with?" />
+                        </Field>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <Field id="amb-name" label="Name" error={ambassadorForm.formState.errors.name?.message}>
+                        <input id="amb-name" {...ambassadorForm.register("name")} className={inputClass} placeholder="Your name" />
+                      </Field>
+                      <Field id="amb-email" label="Email" error={ambassadorForm.formState.errors.email?.message}>
+                        <input id="amb-email" {...ambassadorForm.register("email")} type="email" className={inputClass} placeholder="you@university.edu" />
+                      </Field>
+                      <Field id="amb-phone" label="Phone (optional)" error={ambassadorForm.formState.errors.phone?.message}>
+                        <input id="amb-phone" {...ambassadorForm.register("phone")} className={inputClass} placeholder="+92 300 0000000" />
+                      </Field>
+                      <Field id="amb-uni" label="University" error={ambassadorForm.formState.errors.university?.message}>
+                        <input id="amb-uni" {...ambassadorForm.register("university")} className={inputClass} placeholder="University name" />
+                      </Field>
+                      <Field id="amb-prog" label="Academic Program" error={ambassadorForm.formState.errors.program?.message}>
+                        <input id="amb-prog" {...ambassadorForm.register("program")} className={inputClass} placeholder="e.g. Computer Science, Business" />
+                      </Field>
+                      <Field id="amb-yr" label="Year of Study" error={ambassadorForm.formState.errors.year?.message}>
+                        <input id="amb-yr" {...ambassadorForm.register("year")} className={inputClass} placeholder="e.g. 2nd year, Final year" />
+                      </Field>
+                      <div className="md:col-span-2">
+                        <Field id="amb-soc" label="Social Profile URLs" error={ambassadorForm.formState.errors.socials?.message}>
+                          <input id="amb-soc" {...ambassadorForm.register("socials")} className={inputClass} placeholder="Instagram, TikTok, YouTube — comma separated" />
+                        </Field>
+                      </div>
+                      <div className="md:col-span-2">
+                        <Field id="amb-pitch" label="Why do you want to be an ambassador?" error={ambassadorForm.formState.errors.pitch?.message}>
+                          <textarea id="amb-pitch" {...ambassadorForm.register("pitch")} rows={5} className={inputClass} placeholder="Why do you want to represent Comridge on campus?" />
+                        </Field>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={mode === "creator" ? creatorForm.formState.isSubmitting : ambassadorForm.formState.isSubmitting}
+                  className="sap-btn-lime mt-8 w-full text-sm py-4 font-bold cursor-pointer"
+                >
+                  <span>Submit Application</span>
+                  <ArrowUpRight size={16} />
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </>
+  );
+}
+
+const inputClass =
+  "w-full rounded-xl border border-[#252532] bg-[#0a0a0c] text-white px-4 py-3 text-sm placeholder:text-slate-500 outline-none transition focus:border-[#b7ff33]";
+
+function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-[10px] font-mono tracking-widest text-[#b7ff33] font-semibold uppercase mb-2 block cursor-pointer">
+        {label}
+      </label>
+      {children}
+      {error && <span className="mt-1.5 block text-xs text-rose-400 font-semibold">{error}</span>}
+    </div>
   );
 }

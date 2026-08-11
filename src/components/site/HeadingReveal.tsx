@@ -6,8 +6,8 @@ export function HeadingReveal({
   lines,
   className = "",
   highlightWords = [],
-  highlightClass = "text-[#0891B2] italic font-normal font-display",
-  animate = false,
+  highlightClass = "text-[#b7ff33] italic font-normal font-display",
+  animate = true,
 }: {
   lines: string[];
   className?: string;
@@ -15,23 +15,11 @@ export function HeadingReveal({
   highlightClass?: string;
   animate?: boolean;
 }) {
-  if (!animate) {
-    return (
-      <h1 className={`text-balance font-bold tracking-tight text-[#831843] ${className}`}>
-        {lines.map((line, lineIdx) => (
-          <span key={lineIdx} className="block whitespace-normal">
-            {line}
-          </span>
-        ))}
-      </h1>
-    );
-  }
-
   const container = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+      transition: { staggerChildren: 0.08, delayChildren: 0.05 },
     },
   };
 
@@ -40,19 +28,40 @@ export function HeadingReveal({
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.8,
+        duration: 0.7,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     },
     hidden: {
       opacity: 0,
-      y: "110%",
+      y: "100%",
     },
   };
 
+  if (!animate) {
+    return (
+      <h1 className={`text-balance font-display font-bold tracking-tight text-white ${className}`}>
+        {lines.map((line, lineIdx) => (
+          <span key={lineIdx} className="block whitespace-normal">
+            {line.split(" ").map((word, wIdx) => {
+              const isHighlight = highlightWords.some(
+                (hw) => hw.toLowerCase() === word.replace(/[^a-zA-Z]/g, "").toLowerCase()
+              );
+              return (
+                <span key={wIdx} className={isHighlight ? highlightClass : ""}>
+                  {word}{" "}
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </h1>
+    );
+  }
+
   return (
     <motion.h1
-      className={`text-balance font-bold tracking-tight text-[#831843] ${className}`}
+      className={`text-balance font-display font-bold tracking-tight text-white ${className}`}
       variants={container}
       initial="hidden"
       animate="visible"
@@ -60,12 +69,18 @@ export function HeadingReveal({
       {lines.map((line, lineIdx) => (
         <span key={lineIdx} className="block overflow-hidden py-[0.05em] whitespace-normal">
           {line.split(" ").map((word, wordIdx) => {
+            const isHighlight = highlightWords.some(
+              (hw) => hw.toLowerCase() === word.replace(/[^a-zA-Z]/g, "").toLowerCase()
+            );
             return (
               <span
                 key={wordIdx}
-                className="overflow-hidden inline-block mr-[0.22em] py-[0.1em]"
+                className="overflow-hidden inline-block mr-[0.22em] py-[0.08em]"
               >
-                <motion.span variants={child} className="inline-block">
+                <motion.span
+                  variants={child}
+                  className={`inline-block ${isHighlight ? highlightClass : ""}`}
+                >
                   {word}
                 </motion.span>
               </span>
@@ -76,4 +91,3 @@ export function HeadingReveal({
     </motion.h1>
   );
 }
-
