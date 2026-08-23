@@ -2,19 +2,28 @@ import fs from "fs";
 import path from "path";
 
 export interface FormSubmissionPayload {
-  formType: "contact" | "creator" | "waitlist";
+  formType: "contact" | "creator" | "ambassador" | "waitlist" | string;
   data: Record<string, any>;
   timestamp?: string;
 }
 
-export async function submitToGoogleSheets(payload: FormSubmissionPayload): Promise<{ success: boolean; message: string }> {
-  const timestamp = new Date().toISOString();
+const DEFAULT_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbzqwg-h9hH--UbaRskghCYZ21Stf77pgLFsRLDSedAZs97yChDBGqNdLsIuAaCA0v3xlA/exec";
+
+export async function submitToGoogleSheets(
+  payload: FormSubmissionPayload
+): Promise<{ success: boolean; message: string; sheetResponse?: any }> {
+  const timestamp = payload.timestamp || new Date().toISOString();
+  const rawData = payload.data || {};
+
   const formattedPayload = {
-    ...payload,
+    formType: payload.formType,
     timestamp,
+    ...rawData,
+    data: rawData,
   };
 
-  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
 
   // 1. Backup to local disk store so form data is never lost
   try {
@@ -38,7 +47,7 @@ export async function submitToGoogleSheets(payload: FormSubmissionPayload): Prom
     console.error("Local submission logging error:", logErr);
   }
 
-  // 2. Forward to Google Sheets Webhook / Apps Script if URL is configured
+  // 2. Forward to Google Sheets Webhook / Apps Script
   if (webhookUrl && webhookUrl.startsWith("http")) {
     try {
       const response = await fetch(webhookUrl, {
@@ -49,15 +58,34 @@ export async function submitToGoogleSheets(payload: FormSubmissionPayload): Prom
         body: JSON.stringify(formattedPayload),
       });
 
-      if (!response.ok) {
-        console.warn(`Google Sheet webhook returned status ${response.status}`);
+      const responseText = await response.text();
+      let responseJson: any = null;
+      try {
+        responseJson = JSON.parse(responseText);
+      } catch {
+        // Not JSON
       }
-      return { success: true, message: "Submission saved to Google Sheet & Database" };
+
+      if (!response.ok) {
+        console.warn(`Google Sheet webhook returned status ${response.status}:`, responseText);
+      }
+
+      return {
+        success: true,
+        message: "Submission saved to Google Sheet & Database",
+        sheetResponse: responseJson || responseText,
+      };
     } catch (error) {
       console.error("Failed to post to Google Sheets Webhook:", error);
-      return { success: true, message: "Saved to local database backup" };
+      return {
+        success: true,
+        message: "Saved to local database backup (Google Sheet webhook unavailable)",
+      };
     }
   }
 
-  return { success: true, message: "Submission saved to local database log (Set GOOGLE_SHEET_WEBHOOK_URL to sync with live Google Sheet)" };
+  return {
+    success: true,
+    message: "Submission saved to local database log",
+  };
 }

@@ -65,7 +65,6 @@ export function Footer() {
               <li>Islamabad, Pakistan</li>
               <li><a href="mailto:info@thecomridge.com" className="hover:text-[#b7ff33] transition-colors">info@thecomridge.com</a></li>
               <li><a href="tel:+923312125602" className="hover:text-[#b7ff33] transition-colors">+92 331 2125602</a></li>
-              <li><a href="tel:+923008905720" className="hover:text-[#b7ff33] transition-colors">+92 300 8905720</a></li>
             </ul>
           </div>
 

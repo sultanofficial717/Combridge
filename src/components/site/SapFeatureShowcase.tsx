@@ -73,7 +73,7 @@ export function SapFeatureShowcase() {
               Product Highlights & Capabilities
             </span>
             <h2 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-white">
-              Discover the <span className="sap-gradient-text">Remarkable Features</span> of Combridge SAP
+              Discover the <span className="sap-gradient-text">Remarkable Features</span> of Comridge SAP
             </h2>
             <p className="text-base md:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
               Explore our unified digital commerce and growth framework designed to elevate emerging brands from initial visibility to compound revenue.
@@ -154,7 +154,7 @@ export function SapFeatureShowcase() {
                   </div>
 
                   <div className="pt-4 border-t border-[#252532] flex items-center justify-between text-xs text-slate-400">
-                    <span>Verified Combridge Metric</span>
+                    <span>Verified Comridge Metric</span>
                     <span className="text-slate-200 font-mono">Q1 2026</span>
                   </div>
                 </div>

@@ -42,10 +42,10 @@ export function SapStatsSection() {
             <Reveal>
               <span className="sap-badge inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#b7ff33]" />
-                Why Combridge SAP
+                Why Comridge SAP
               </span>
               <h2 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-                Choose Combridge for <span className="sap-gradient-text">Seamless Brand Scaling</span>
+                Choose Comridge for <span className="sap-gradient-text">Seamless Brand Scaling</span>
               </h2>
               <p className="text-base text-slate-400 leading-relaxed max-w-lg">
                 Opt for our unified growth solutions to revolutionize positioning, sales checkouts, and customer acquisition effortlessly.

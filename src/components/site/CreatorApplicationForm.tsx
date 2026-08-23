@@ -66,6 +66,8 @@ export function CreatorApplicationForm() {
   const [mode, setMode] = useState<"creator" | "ambassador">("creator");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [modalTitle, setModalTitle] = useState("Application Received!");
+  const [modalMessage, setModalMessage] = useState("Thank you for applying.");
 
   const creatorForm = useForm<CreatorFormValues>({
     resolver: zodResolver(creatorSchema),
@@ -97,14 +99,38 @@ export function CreatorApplicationForm() {
 
   const onCreatorSubmit = async (values: CreatorFormValues) => {
     try {
+      const payload = {
+        formType: "creator",
+        name: values.name,
+        email: values.email,
+        phone: values.phone || "",
+        niche: values.niche,
+        followerCount: values.followers,
+        followers: values.followers,
+        portfolioLink: values.portfolio || "",
+        portfolio: values.portfolio || "",
+        socialProfiles: values.socials,
+        socials: values.socials,
+        workDescription: values.pitch,
+        pitch: values.pitch,
+        type: "Creator",
+      };
+
       const res = await fetch("/api/submit-form", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "creator", data: { ...values, type: "Creator" } }),
+        body: JSON.stringify({
+          data: payload,
+          ...payload,
+        }),
       });
 
       if (res.ok) {
-        toast.success("Creator application received!");
+        toast.success("Creator application submitted successfully!");
+        setModalTitle("Creator Application Received!");
+        setModalMessage(
+          "Thank you for applying to the Comridge Creator Program. Our network team will review your application and contact you shortly."
+        );
         setIsSubmitted(true);
         setShowModal(true);
         creatorForm.reset();
@@ -112,20 +138,45 @@ export function CreatorApplicationForm() {
         toast.error("Failed to store application. Please try again.");
       }
     } catch (err) {
+      console.error("Creator submit error:", err);
       toast.error("Network error. Please try again.");
     }
   };
 
   const onAmbassadorSubmit = async (values: AmbassadorFormValues) => {
     try {
+      const payload = {
+        formType: "ambassador",
+        name: values.name,
+        email: values.email,
+        phone: values.phone || "",
+        university: values.university,
+        academicProgram: values.program,
+        program: values.program,
+        yearOfStudy: values.year,
+        year: values.year,
+        socialProfiles: values.socials,
+        socials: values.socials,
+        ambassadorReason: values.pitch,
+        pitch: values.pitch,
+        type: "Campus Ambassador",
+      };
+
       const res = await fetch("/api/submit-form", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "creator", data: { ...values, type: "Campus Ambassador" } }),
+        body: JSON.stringify({
+          data: payload,
+          ...payload,
+        }),
       });
 
       if (res.ok) {
-        toast.success("Ambassador application received!");
+        toast.success("Campus Ambassador application submitted successfully!");
+        setModalTitle("Ambassador Application Received!");
+        setModalMessage(
+          "Thank you for applying as a Campus Ambassador for Comridge. Our team will review your application and get in touch with you."
+        );
         setIsSubmitted(true);
         setShowModal(true);
         ambassadorForm.reset();
@@ -133,6 +184,7 @@ export function CreatorApplicationForm() {
         toast.error("Failed to store application. Please try again.");
       }
     } catch (err) {
+      console.error("Ambassador submit error:", err);
       toast.error("Network error. Please try again.");
     }
   };
@@ -142,8 +194,8 @@ export function CreatorApplicationForm() {
       <FormSuccessModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        title="Application Received!"
-        message="Thank you for applying to the Comridge Creator Program. Our network team will review your application and contact you shortly."
+        title={modalTitle}
+        message={modalMessage}
       />
 
       <div className="bg-[#0a0a0c] text-white py-12">
@@ -208,7 +260,9 @@ export function CreatorApplicationForm() {
                 <div className="space-y-2">
                   <h3 className="text-3xl font-bold text-white font-display">Application Submitted!</h3>
                   <p className="text-sm md:text-base text-slate-300 max-w-md mx-auto leading-relaxed">
-                    Thank you for applying to the Comridge Creator Program. Our network team has received your application and will contact you shortly.
+                    {mode === "creator"
+                      ? "Thank you for applying to the Comridge Creator Program. Our network team has received your application and will contact you shortly."
+                      : "Thank you for applying to become a Campus Ambassador. Our team will review your details and contact you shortly."}
                   </p>
                 </div>
                 <div className="pt-4">

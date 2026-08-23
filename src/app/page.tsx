@@ -45,7 +45,7 @@ const caseStudies = [
     subStat: "4.6x Meta Ads ROAS",
     challenge: "High cart abandonment and disconnected catalog and WhatsApp checkouts.",
     solution: "Integrated native catalog checkouts and automated WhatsApp flow checkouts. Engineered high-hook TikTok videos through our Content Studio.",
-    quote: "Combridge SAP rebuilt our entire checkout funnel. Sales went from stagnant to scaling in 60 days.",
+    quote: "Comridge SAP rebuilt our entire checkout funnel. Sales went from stagnant to scaling in 60 days.",
     author: "Zainab Malik",
     role: "Founder, Threads & Co."
   },

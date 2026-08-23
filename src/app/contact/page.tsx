@@ -69,10 +69,6 @@ export default function ContactPage() {
                       <Phone size={18} className="mt-1 shrink-0 text-[#b7ff33]" />
                       <span className="text-lg font-medium">+92 331 2125602</span>
                     </a>
-                    <a href="tel:+923008905720" className="flex items-start gap-3 transition text-slate-300 hover:text-[#b7ff33]">
-                      <Phone size={18} className="mt-1 shrink-0 text-[#b7ff33]" />
-                      <span className="text-lg font-medium">+92 300 8905720</span>
-                    </a>
                   </div>
                 </div>
 
