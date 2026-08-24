@@ -315,11 +315,11 @@ export default function HomePage() {
                 </p>
                 <div className="flex items-center gap-4 pt-4">
                   <div className="h-10 w-10 rounded-full bg-[#b7ff33] text-[#0a0a0c] font-display font-bold flex items-center justify-center text-sm shadow-[0_0_15px_rgba(183,255,51,0.4)]">
-                    MS
+                    TC
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">Muhammad Sultan</h4>
-                    <p className="text-[10px] uppercase tracking-wider text-[#b7ff33] font-mono font-semibold">Founder & MD, Islamabad</p>
+                    <h4 className="text-sm font-bold text-white">Team Comridge</h4>
+                    <p className="text-[10px] uppercase tracking-wider text-[#b7ff33] font-mono font-semibold">Growth & Strategy Team, Islamabad</p>
                   </div>
                 </div>
               </div>

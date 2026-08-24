@@ -129,11 +129,11 @@ export default function AboutPage() {
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                name: "Muhammad Sultan",
+                name: "Muhammad Nofal",
                 role: "Founder & Managing Director",
                 bio: "10+ years engineering growth funnels and sales pipelines for emerging D2C brands.",
-                initials: "MS",
-                linkedin: "https://linkedin.com/in/sultanofficial717"
+                initials: "MN",
+                linkedin: "https://linkedin.com/company/comridge"
               },
               {
                 name: "Zainab Malik",
